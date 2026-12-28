@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#2f6b3c">
+<title>제철음식 달력 — 이달의 제철 해산물·과일·채소 한눈에 (무료 PDF)</title>
+<meta name="description" content="이달에 뭐가 제철인지 그림으로 보여 주는 무료 제철음식 달력이에요. 딸기·홍게·꽃게·방어가 언제 제철인지 이름으로 바로 찾고, 고르는 법·보관·금어기까지 확인하세요. 1월부터 12월까지 월별 제철음식 달력을 2027년 날짜와 함께 PDF로 저장해 인쇄할 수 있어요.">
+<meta property="og:title" content="제철음식 달력 — 이달엔 뭐가 제일 맛있을까?">
+<meta property="og:description" content="수산물·채소·과일 132가지, 언제가 제철인지 그림으로. 냉장고에 붙일 달력도 PDF로 만들어요.">
+<meta property="og:type" content="website">
+<!-- 링크 미리보기 그림: 스크래퍼는 절대 주소만 읽으므로 배포 주소로 적는다. 그림은 make_thumbnail.py 가 만든 og-image.png(1200×630) -->
+<meta property="og:image" content="https://hwj-hub.github.io/seasonal_food/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="제철음식 달력 — 달마다 바뀌는 제철 수산물·채소·과일 그림">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232f6b3c'/%3E%3Cpath d='M12 9c4-3 8 0 7.4 4.6C18.8 18 15 20 12 20s-6.800-2-7.400-6.400C4 9 8 6 12 9z' fill='%23ffb35c'/%3E%3Cpath d='M12 9c0-3 1.500-5 4.500-5.500C16.500 6.500 14.500 8.500 12 9z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  color-scheme:light dark;
+  --bg:#f8f2e4; --card:#fffdf7; --card2:#faf5e8; --fg:#2b2319; --muted:#6b5d4a; --line:#e6dac2;
+  --accent:#2f6b3c; --accent2:#2f6b3c; --afg:#fff; --pers:#c04a22; --mc:#3f6f9e; --plate:#f6eeda;
+  --ok:#2a6b38; --okbg:#e4f1e2; --warn:#9a4a08; --warnbg:#fdf0dc; --danger:#b3261e; --dangerbg:#fbe9e4;
+  --shadow:0 1px 2px rgba(70,50,20,.06),0 8px 24px -16px rgba(70,50,20,.4);
+  --r:16px;
+}
+@media (prefers-color-scheme:dark){
+ :root{
+  --bg:#191611; --card:#231f18; --card2:#2b261d; --fg:#f5eee0; --muted:#c0b29b; --line:#41382a;
+  --accent:#8fd29a; --accent2:#8fd29a; --afg:#12240f; --pers:#ffa87d; --plate:#efe5cd;
+  --ok:#9bdba4; --okbg:#1d3521; --warn:#fbbf6a; --warnbg:#33260f; --danger:#ffb0a3; --dangerbg:#3b1c17;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -16px rgba(0,0,0,.8);
+ }
+}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",Roboto,sans-serif;
+  -webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px calc(70px + env(safe-area-inset-bottom))}
+.hide{display:none !important}
+.nw{white-space:nowrap}
+
+/* ══ 광고 슬롯 ══ 자리만 비워 두고 화면 폭에 맞는 크기를 AD 가 채운다.
+   크기를 미리 잡아 두어 광고가 늦게 떠도 화면이 밀리지 않는다(애드핏: 광고 공간은 고정되어야 함) */
+.ad-slot{display:flex;align-items:center;justify-content:center;margin:10px auto;max-width:100%}
+.ad-top{width:320px;height:50px;max-width:100%}
+.ad-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);
+  border-radius:8px;background:var(--card2);color:var(--muted);font-size:11px;letter-spacing:.08em;font-weight:600}
+/* ── 인앱 브라우저 안내 띠 ── 앱 안 WebView 는 파일 내려받기가 막혀 있다 */
+.iabar{display:none;align-items:center;gap:10px;margin:10px 0 0;padding:11px 12px;border-radius:12px;
+  background:var(--warnbg);border:1px solid color-mix(in srgb,var(--warn) 34%,transparent);line-height:1.5}
+body.inapp .iabar{display:flex}
+.iabar .ia-t{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:700;color:var(--fg)}
+.iabar .ia-t small{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px}
+.iabar .ia-go{flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:800;color:#fff;border:0;border-radius:999px;
+  padding:9px 14px;min-height:38px;cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+@media (prefers-color-scheme:dark){.iabar .ia-go{color:var(--afg)}}
+/* 닫기는 휴대폰에서 누르기 쉽게 36px(터치 대상 최소) */
+.iabar .ia-x{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;
+  color:var(--muted);font:inherit;font-size:12px;line-height:1;cursor:pointer}
+.dwarn{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--warnbg);font-size:12.5px;font-weight:700;line-height:1.6}
+/* 문장 속 단추라 줄 높이는 그대로 두고(음수 여백) 누르는 면만 넓힌다 */
+.dwarn button{font:inherit;font-size:12.5px;font-weight:800;color:var(--accent);background:none;border:0;padding:9px 2px;margin:-9px 0;
+  text-decoration:underline;cursor:pointer}
+.ad-lab{display:block;text-align:center;font-size:9.5px;font-weight:700;letter-spacing:.14em;color:var(--muted);opacity:.7;margin:12px 0 -4px}
+body.no-ad .ad-slot,.ad-none{display:none !important}
+/* PC 옆 칸 맨 위 320×50 (좁은 화면에서는 숨긴다) */
+@media (max-width:979px){#ad-side{display:none}}
+@media (min-width:980px){#ad-side{margin:14px auto 0}}
+
+/* ── 하단 오버형 ── 콘텐츠를 가리지 않도록 본문 아래 여백을 같이 늘린다(애드핏: 콘텐츠를 덮는 배치 금지).
+   제철을 찾는 중에는 띄우지 않는다 — 핵심 행동 중 광고 노출 금지 조항 */
+#anchor{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;align-items:center;justify-content:center;
+  background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 22px -14px rgba(0,0,0,.55);
+  padding:8px 4px calc(8px + env(safe-area-inset-bottom));transform:translateY(120%);
+  /* 내려가 있어도 「광고」 라벨(top:-11px)과 닫기(top:-38px)는 바 위쪽에 붙어 있어 화면에 걸쳐 보인다 → 통째로 감춘다.
+     미끄러져 내려간 뒤(.22s) 감추고, 올라올 때는 바로 보이게 한다.
+     ins 는 바가 올라온 뒤에 preload 로 만들므로 애드핏 보임 검사와는 무관하다 */
+  visibility:hidden;pointer-events:none;transition:transform .22s,visibility 0s linear .22s}
+#anchor.on{transform:none;visibility:visible;pointer-events:auto;transition:transform .22s,visibility 0s}
+#anchor .ad-slot{margin:0}
+#anchor .amk{position:absolute;left:10px;top:-11px;font-size:9px;font-weight:700;letter-spacing:.1em;color:var(--muted);
+  background:var(--card);border:1px solid var(--line);border-radius:5px;padding:0 5px;line-height:15px}
+/* 닫기는 광고 영역 밖에 둔다 — 광고 안에 닫기 버튼을 넣는 것은 금지(오클릭 방지) */
+#anchor .axl{position:absolute;right:6px;top:-38px;width:36px;height:36px;border-radius:50%;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:13px;line-height:1;box-shadow:var(--shadow)}
+#anchor .axl::before{content:'';position:absolute;inset:-6px}
+body.anch .wrap{padding-bottom:calc(124px + env(safe-area-inset-bottom))}
+body.anch #toast{bottom:calc(118px + env(safe-area-inset-bottom))}
+@media (min-width:980px){#anchor{display:none}}
+
+/* ── 저장 완료 카드 ── 화면을 덮지 않고 본문 흐름 안에 펼친다(애드핏: 콘텐츠를 덮거나 가리는 영역에 광고 배치 금지) */
+#doneCard{border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+#doneCard .ad-lab{margin-top:16px}
+.dmsg{margin:0 0 10px;font-size:14px;font-weight:700;line-height:1.6}
+.dsteps{margin:0;padding:0 0 0 20px;font-size:13px;font-weight:600;line-height:1.75;color:var(--muted)}
+.dsteps b{color:var(--fg);font-weight:800}
+
+/* ══════════ 머리 ══════════ */
+header{text-align:center;padding:14px 0 2px}
+.logo{display:inline-flex;align-items:center;gap:9px;margin:0;font-size:24px;font-weight:900;letter-spacing:-.03em}
+.logo svg{width:38px;height:38px}
+.tag0{margin:4px 0 0;font-size:13.5px;font-weight:600;color:var(--muted)}
+/* ══════════ 틀 ══════════ */
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:8px}
+@media (min-width:980px){.grid{grid-template-columns:minmax(0,1fr) 340px;align-items:start}.side{position:sticky;top:12px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 14px;margin:0 0 14px;min-width:0;scroll-margin-top:10px}
+@media (min-width:600px){.card{padding:22px}}
+.card h2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;font-size:18px;font-weight:900;letter-spacing:-.03em}
+.card h2 em{font-style:normal;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+.card h3{font-size:15.5px;font-weight:800;margin:18px 0 8px}
+.lsub{margin:-6px 0 12px;font-size:13.5px;font-weight:600;color:var(--muted);line-height:1.6}
+.empty{margin:0;color:var(--muted);font-size:13.5px;font-weight:600}
+/* ══════════ 단추 ══════════ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:14.5px;font-weight:800;min-height:46px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--fg);cursor:pointer;line-height:1.3}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{border-color:var(--accent);color:var(--afg);background:var(--accent)}
+.btn:disabled{opacity:.55;cursor:default}
+.wide{width:100%}
+button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 60%,transparent);outline-offset:2px}
+.mini{font:inherit;font-size:12.5px;font-weight:700;color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:38px;cursor:pointer;white-space:nowrap}
+.fl{display:block;font-size:13px;font-weight:800;margin:12px 0 7px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:13.5px;font-weight:700;min-height:42px;padding:7px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--card2);color:var(--fg);cursor:pointer;line-height:1.25;white-space:nowrap}
+.chip:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.chip.on{border-color:var(--accent);background:var(--accent);color:var(--afg)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.actions .btn{flex:1 1 140px}
+.art{display:block;width:100%;height:auto}
+.ph{position:relative;display:block;border-radius:14px;background:var(--plate);padding:7px}
+/* ══════════ 달 고르기 ══════════ */
+.mons{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 14px}
+@media (min-width:760px){.mons{grid-template-columns:repeat(12,minmax(0,1fr))}}
+.mb{position:relative;font:inherit;font-size:18px;font-weight:900;min-height:48px;padding:4px 0;border-radius:11px;border:1.5px solid var(--line);border-bottom:4px solid var(--mc);background:var(--card2);color:var(--fg);cursor:pointer;line-height:1.1}
+.mb small{font-size:11.5px;font-weight:700;margin-left:1px}
+.mb i{position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-style:normal;font-size:10px;font-weight:800;color:#fff;background:#c04a22;border-radius:6px;padding:1px 5px;line-height:1.4;white-space:nowrap}
+.mb.on{background:var(--mc);border-color:var(--mc);color:#fff}
+/* ══════════ 이달의 제철 ══════════ */
+.sthd{margin:0 0 10px}
+.sthd h2{margin:0;font-size:27px;justify-content:flex-start}
+@media (min-width:600px){.sthd h2{font-size:32px}}
+.sthd p{margin:3px 0 0;font-size:14.5px;font-weight:600;line-height:1.6;color:var(--muted)}
+.sthd p b{color:var(--fg)}
+.gh{display:flex;align-items:center;gap:7px;margin:18px 0 9px !important}
+.gh::before{content:'';width:10px;height:18px;border-radius:4px;background:var(--gc,var(--mc))}
+.gh em{font-style:normal;font-size:12.5px;font-weight:800;color:var(--muted)}
+.g-start{--gc:#4f9a3f}.g-last{--gc:#c04a22}.g-rest{--gc:#a79678}
+.its{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px}
+@media (min-width:560px){.its{grid-template-columns:repeat(auto-fill,minmax(98px,1fr))}}
+.it{display:block;width:100%;font:inherit;color:var(--fg);background:none;border:0;padding:0;cursor:pointer;text-align:center}
+.it .ph{border:1.5px solid transparent;transition:transform .15s}
+.it:hover .ph{transform:translateY(-2px);border-color:var(--mc)}
+.it b{display:block;font-size:13.5px;font-weight:800;margin-top:5px;line-height:1.3;letter-spacing:-.03em}
+.off{position:absolute;right:5px;top:4px;font-style:normal;font-size:11px;line-height:18px;width:18px;height:18px;border-radius:50%;background:#c04a22;color:#fff}
+.tg{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-style:normal;font-size:10.5px;font-weight:800;color:#fff;background:#6b4a1c;border-radius:6px;padding:1px 6px;white-space:nowrap}
+#bMore{margin-top:14px}
+.key{margin:14px 0 0;font-size:12.5px;font-weight:600;color:var(--muted)}
+.key i{position:static;display:inline-block;text-align:center;margin-right:4px}
+/* ══════════ 막대 ══════════ */
+.bar{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;text-align:center;font-size:11px;font-weight:700;color:var(--muted)}
+.bar i{display:block;height:16px;border-radius:4px;background:var(--line);margin-bottom:3px}
+.bar .v1 i{background:#e9b46a}.bar .v2 i{background:#cf4f22}
+.bar .ban i{background-image:repeating-linear-gradient(135deg,rgba(30,40,60,.6) 0 2px,transparent 2px 5px)}
+.bar .now{color:var(--fg);font-weight:900}
+.bar .now i{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--fg)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;font-size:12px;font-weight:700;color:var(--muted)}
+.leg i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+.leg .v2{background:#cf4f22}.leg .v1{background:#e9b46a}.leg .vb{background:var(--line) repeating-linear-gradient(135deg,rgba(30,40,60,.6) 0 2px,transparent 2px 5px)}
+.st{display:inline-block;font-size:12.5px;font-weight:800;border-radius:7px;padding:2px 8px;line-height:1.5}
+.st.on{background:#cf4f22;color:#fff}.st.mid{background:var(--warnbg);color:var(--warn)}.st.no{background:var(--card2);color:var(--muted);border:1px solid var(--line)}
+/* ══════════ 언제가 제철 ══════════ */
+.qf{display:flex;gap:8px;margin:0 0 10px}
+.qf input{flex:1 1 auto;min-width:0;font:inherit;font-size:16px;font-weight:700;min-height:50px;padding:8px 14px;border-radius:12px;border:2px solid var(--accent);background:var(--card);color:var(--fg)}
+.an{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start;padding:14px 0 0;margin:14px 0 0;border-top:1px dashed var(--line)}
+@media (min-width:600px){.an{grid-template-columns:130px minmax(0,1fr)}}
+.an.sm{grid-template-columns:62px minmax(0,1fr)}
+.an .ph{width:100%;border:0;font:inherit;cursor:pointer}
+.an h3{margin:0 0 4px;font-size:19px;display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px}
+.an p{margin:0;font-size:14.5px;font-weight:600;line-height:1.6}
+.lk{font:inherit;font-size:13.5px;font-weight:800;color:var(--accent);background:none;border:0;padding:8px 0;min-height:40px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* ══════════ 밥상 ══════════ */
+.meal{list-style:none;margin:0;padding:14px 10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;border-radius:18px;background:repeating-linear-gradient(90deg,#c99a63 0 46px,#c2925b 46px 92px);border:3px solid #a87842}
+@media (min-width:640px){.meal{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.meal li{display:flex;flex-direction:column;align-items:center;text-align:center;background:#fffdf6;color:#2b2319;border-radius:14px;padding:12px 6px 8px;min-width:0}
+.plate{width:92px;height:92px;border-radius:50%;padding:15px;background:#fff;border:4px solid #8fb0c4;box-shadow:inset 0 0 0 4px #eef4f7,0 3px 8px rgba(80,50,10,.22)}
+.meal em{font-style:normal;font-size:12px;font-weight:800;color:#7a5a2c;margin-top:8px}
+.meal b{font-size:16px;font-weight:900;line-height:1.3;letter-spacing:-.03em}
+.meal small{font-size:12px;font-weight:600;color:#6b5d4a;margin:2px 0 6px}
+.rr{font:inherit;font-size:12.5px;font-weight:800;color:#2f6b3c;background:none;border:1px solid #cdbf9f;border-radius:999px;min-height:36px;padding:4px 16px;margin-top:auto;cursor:pointer}
+.ck{display:flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;font-size:14px;font-weight:700;cursor:pointer}
+.ck input{width:22px;height:22px;accent-color:var(--accent)}
+/* ══════════ 달력 ══════════ */
+.calw{display:grid;gap:16px}
+@media (min-width:700px){.calw{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}}
+.calw .fl:first-child{margin-top:0}
+#calPv{display:block;width:100%;height:auto;aspect-ratio:1240/1754;border:1px solid var(--line);border-radius:6px;background:#fdf8ec;box-shadow:var(--shadow)}
+.pgnav{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0 0;font-size:14px;font-weight:800}
+/* ══════════ 옆 칸 ══════════ */
+.spb{height:10px;border-radius:8px;background:var(--line);overflow:hidden;margin:0 0 12px}
+.spb i{display:block;height:100%;background:#cf4f22;border-radius:8px;transition:width .3s}
+.spl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (min-width:560px) and (max-width:979px){.spl{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.sp{position:relative;width:100%;font:inherit;border:1.5px dashed #cdbd9c;border-radius:12px;background:var(--plate);color:#2b2319;padding:7px 3px 6px;cursor:pointer}
+.sp .art{width:74%;margin:0 auto;opacity:.5}
+.sp b{display:block;font-size:12px;font-weight:800;line-height:1.3;margin-top:3px;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp.on{border:2px solid #cf4f22}
+.sp.on .art{opacity:1}
+.sp i{position:absolute;right:-3px;top:-6px;font-style:normal;font-size:11.5px;font-weight:900;color:#c03a16;border:2px solid #c03a16;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;background:rgba(255,253,246,.92);transform:rotate(-14deg)}
+.sps{margin:12px 0 0;font-size:13px;font-weight:700;color:var(--muted);text-align:center}
+.nxl{display:flex;flex-wrap:wrap;gap:6px}
+.nx{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:13px;font-weight:700;color:#2b2319;background:var(--plate);border:1px solid var(--line);border-radius:999px;min-height:40px;padding:3px 12px 3px 6px;cursor:pointer}
+.nx .art{width:28px;height:28px}
+.nx i{font-style:normal;font-size:11px;color:#c04a22;margin-left:-1px}
+.card .nxl + .gh{margin-top:16px !important}
+#nextCard h3:first-of-type{margin-top:0}
+/* ══════════ 자세히 창 ══════════ */
+#sheet{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;background:rgba(30,20,8,.55)}
+#sheet.on{display:flex}
+body.lock{overflow:hidden}
+#shBox{position:relative;width:100%;max-width:560px;max-height:90vh;max-height:90dvh;overflow-y:auto;background:var(--card);border-radius:20px 20px 0 0;padding:20px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+@media (min-width:600px){#sheet{align-items:center}#shBox{border-radius:20px;padding:24px}}
+#shX{position:absolute;right:12px;top:12px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--fg);font:inherit;font-size:16px;cursor:pointer}
+.shh{display:flex;gap:14px;align-items:center;padding-right:46px}
+.shh .ph{flex:0 0 96px}
+.shh h2{margin:0 0 5px;font-size:25px;font-weight:900;letter-spacing:-.03em}
+.shl{margin:12px 0 0;font-size:15px;font-weight:700;line-height:1.6}
+.shd{margin:16px 0 0;display:grid;grid-template-columns:52px minmax(0,1fr);gap:9px 8px;font-size:14.5px;line-height:1.6}
+.shd dt{font-weight:800;color:var(--accent)}.shd dd{margin:0;font-weight:600}
+.eat{display:block}.eat em{font-style:normal;font-size:12.5px;font-weight:800;color:var(--muted);margin-right:7px}
+.tipb,.banb,.offb{margin:12px 0 0;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:600;line-height:1.6;background:var(--okbg)}
+.banb{background:var(--warnbg)}.offb{background:none;padding:0;font-size:13px;color:var(--muted)}
+/* ══════════ 안내 글 ══════════ */
+#info .card p,#info .card li{font-size:14.5px;line-height:1.8}
+#info .card p{margin:0 0 10px}
+#info ul{padding-left:20px;margin:0 0 10px}
+.tbl{overflow-x:auto;margin:0 0 12px}
+.tbl table{border-collapse:collapse;width:100%;font-size:13.5px}
+#sumT{min-width:600px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.6}
+.tbl th{background:var(--card2);font-weight:800;white-space:nowrap}
+#banT td:first-child{white-space:nowrap}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;font-size:15px;font-weight:800;padding:10px 0;min-height:44px;line-height:1.5}
+.faq details p{color:var(--muted);font-weight:600}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{display:inline-flex;align-items:center;min-height:42px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--fg);font-size:13.5px;font-weight:700;text-decoration:none}
+.rel a:hover{border-color:var(--accent)}
+footer{text-align:center;font-size:12px;font-weight:600;color:var(--muted);padding:6px 0 18px;line-height:1.7}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:99;max-width:min(92vw,460px);padding:11px 16px;border-radius:12px;background:#2b2319;color:#fff;font-size:13.5px;font-weight:700;line-height:1.5;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<!-- 인앱 브라우저 안내 띠 -->
+<div class="iabar" id="iabar" role="note">
+  <div class="ia-t"><span id="iaMsg">앱 안에서는 파일 저장이 안 될 수 있어요.</span><small id="iaSub">제철음식 보기는 그대로 돼요.</small></div>
+  <button class="ia-go" id="iaGo" type="button">다른 브라우저로 열기</button>
+  <button class="ia-x" id="iaX" type="button" aria-label="안내 닫기">✕</button>
+</div>
+<!-- 광고 자리 ① 맨 위 · 320×50 (모바일·PC 같은 크기) -->
+<div class="ad-slot ad-top" id="ad-top"></div>
+
+<header>
+  <h1 class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 30Q84 24 90 54Q88 90 50 92Q12 90 10 54Q16 24 50 30Z" fill="#ee8a2c" stroke="#8a4a18" stroke-width="4"/><path d="M50 32Q34 30 26 18Q42 14 50 24Q58 14 74 18Q66 30 50 32Z" fill="#4f9a4a" stroke="#2c5a2c" stroke-width="4" stroke-linejoin="round"/><path d="M50 26L52 8" stroke="#6a4a2a" stroke-width="6" stroke-linecap="round"/></svg>제철음식 달력</h1>
+  <p class="tag0">지금 뭐가 제일 맛있을까? 달만 고르면 그림으로</p>
+</header>
+
+<div class="grid">
+<main id="main">
+  <!-- ══════════ 이달의 제철 ══════════ -->
+  <section class="card" id="stageCard">
+    <div class="mons" id="mons" role="group" aria-label="달 고르기"></div>
+    <div class="sthd" aria-live="polite"><h2 id="stTt"></h2><p id="stSub"></p></div>
+    <div class="chips" id="cCat" role="group" aria-label="갈래"></div>
+    <div id="groups"></div>
+    <p class="key"><i class="off">★</i>해양수산부·농식품부가 이달의 품목으로 뽑은 것</p>
+    <div class="actions"><button class="btn pri" id="bToCal" type="button">이달 달력으로 저장</button><button class="btn" id="bShare" type="button">링크 보내기</button></div>
+  </section>
+
+  <!-- ══════════ 언제가 제철 ══════════ -->
+  <section class="card" id="findCard">
+    <h2>언제가 제철이지?</h2>
+    <form class="qf" id="qf"><input id="q" type="search" placeholder="예: 홍게, 딸기, 꼬막" aria-label="음식 이름" autocomplete="off" enterkeyhint="search" maxlength="20"><button class="btn pri" type="submit">찾기</button></form>
+    <div class="chips" id="popq" role="group" aria-label="자주 찾는 음식"></div>
+    <div id="ans" aria-live="polite"></div>
+  </section>
+
+  <!-- ══════════ 밥상 ══════════ -->
+  <section class="card" id="mealCard">
+    <h2 id="mlTt"></h2>
+    <p class="lsub">이달 나오는 재료로만 한 상을 차려 드려요. 마음에 안 드는 것만 바꿀 수도 있어요.</p>
+    <ul class="meal" id="meal"></ul>
+    <label class="ck"><input type="checkbox" id="noSea">수산물 빼고 차리기</label>
+    <div class="actions" style="margin-top:4px"><button class="btn pri" id="bRoll" type="button">한 상 다시 차리기</button><button class="btn" id="bShop" type="button">장볼 것 복사</button></div>
+  </section>
+
+  <!-- ══════════ 달력 만들기 ══════════ -->
+  <section class="card" id="calCard">
+    <h2 id="calTt"></h2>
+    <p class="lsub">A4 한 장에 맞춰 그려요. 인쇄해서 냉장고에 붙여 두세요.</p>
+    <div class="calw">
+      <div>
+        <span class="fl">모양</span><div class="chips" id="cCal" role="group" aria-label="달력 모양"></div>
+        <span class="fl">담을 것</span><div class="chips" id="cCc" role="group" aria-label="담을 갈래"></div>
+        <span class="fl">날짜 칸·연도</span><div class="chips" id="cYr" role="group" aria-label="날짜 칸과 연도"></div>
+        <div class="actions"><button class="btn pri" id="bPdf" type="button">PDF로 저장</button><button class="btn" id="bPng" type="button">그림으로 저장</button></div>
+      </div>
+      <div>
+        <canvas id="calPv" role="img" aria-label="달력 미리보기"></canvas>
+        <div class="pgnav hide" id="pgNav"><button class="mini" id="pgP" type="button">‹ 앞 달</button><span id="pgN"></span><button class="mini" id="pgX" type="button">다음 달 ›</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 광고 자리 ③ 저장 완료 카드 · 300×250 — 달력을 저장한 뒤에만 본문에 펼친다(화면을 덮지 않는다) -->
+  <section class="card hide" id="doneCard" aria-live="polite">
+    <h2><span id="doneTt"></span><button class="mini" id="doneX" type="button">닫기</button></h2>
+    <p class="dmsg" id="doneMsg"></p>
+    <ul class="dsteps" id="doneSteps"></ul>
+    <div class="dwarn hide" id="doneInapp">앱 안에서는 저장이 안 될 수 있어요. <button type="button" id="doneGo">다른 브라우저로 열기</button></div>
+    <div id="doneAd"><span class="ad-lab">광고</span><div class="ad-slot" id="ad-done"></div></div>
+  </section>
+</main>
+
+<aside class="side">
+  <!-- 광고 자리 ② PC 옆 칸 맨 위 · 320×50 (휴대폰에서는 숨김) -->
+  <div class="ad-slot" id="ad-side"></div>
+  <section class="card" id="stampCard">
+    <h2><span id="spTt"></span><em id="spN"></em></h2>
+    <div class="spb"><i id="spBar"></i></div>
+    <ul class="spl" id="spL"></ul>
+    <p class="sps" id="spS"></p>
+  </section>
+  <section class="card" id="nextCard">
+    <h3 id="nxA"></h3><div class="nxl" id="nxAl"></div>
+    <h3 id="nxB"></h3><div class="nxl" id="nxBl"></div>
+  </section>
+</aside>
+</div>
+
+<div id="info">
+<section class="card">
+  <h2>월별 제철음식 한눈에</h2>
+  <p>달마다 가장 많이 나고 맛이 오르는 것만 추렸어요. 나오기 시작한 것과 끝물인 것까지 보려면 맨 위에서 달을 눌러 보세요.</p>
+  <div class="tbl"><table id="sumT"></table></div>
+</section>
+
+<section class="card">
+  <h2>제철은 어떻게 정했나요?</h2>
+  <ul>
+    <li><b>수산물</b> — 해양수산부가 달마다 발표하는 「이달의 수산물」을 2018년 2월부터 2026년 12월까지 모두 모아 견줬어요.</li>
+    <li><b>채소·과일·버섯·곡식</b> — 농식품부 농식품정보누리의 「이달의 제철 농산물」 2021년 2월부터 2026년 12월까지를 봤어요.</li>
+    <li><b>한창·나옴</b> — 정부가 뽑은 달은 빠짐없이 넣고, 그 앞뒤는 알이 차거나 살이 오르는 때와 거두는 때를 보고 저희가 나눴어요. 공식 구분은 아니에요.</li>
+  </ul>
+  <p>딸기나 귤처럼 비닐하우스에서 기르는 것은 밭에서 나는 때와 많이 나오는 때가 달라요. 이 달력은 <b>가게에 많이 나오는 때</b>를 따랐어요.</p>
+</section>
+
+<section class="card">
+  <h2>금어기 — 잡지 않는 때</h2>
+  <p>알을 낳는 때에는 잡지 못하게 법으로 정해 두었어요. 이때 가게에 있는 것은 미리 잡아 둔 냉동이거나 기른 것, 다른 나라에서 온 것이에요.</p>
+  <div class="tbl"><table id="banT"></table></div>
+  <p>수산자원관리법 시행령 별표 1(2024년 6월 4일 개정)을 바탕으로 적었어요. 바다와 어업 방식에 따라 다르고 해마다 고시로 바뀌는 것도 있어요. 직접 잡으러 갈 때는 해양수산부 고시를 꼭 확인하세요.</p>
+</section>
+
+<section class="card">
+  <h2>이름이 헷갈리는 것들</h2>
+  <ul>
+    <li><b>대게와 홍게</b> — 대게는 등이 누런빛이고 배가 희어요. 홍게는 삶기 전부터 온몸이 붉고 조금 더 짭짤해요.</li>
+    <li><b>참꼬막과 새꼬막</b> — 참꼬막은 골이 스무 개 안팎으로 굵고 깊어요. 새꼬막은 서른 개 남짓으로 잘고 털이 있어요. 가게에서 흔히 보는 것은 새꼬막이에요.</li>
+    <li><b>도다리와 광어</b> — 배를 아래로 놓고 눈 쪽을 앞에서 보면 도다리는 눈이 오른쪽, 광어는 왼쪽에 몰려 있어요.</li>
+    <li><b>방어와 부시리</b> — 방어는 위턱 끝이 각지고, 부시리는 둥글어요. 부시리는 여름에 더 맛있다고 해요.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>안전하게 먹기</h2>
+  <ul>
+    <li><b>겨울 굴</b> — 노로바이러스가 걱정되면 속까지 85도에서 1분 넘게 익혀요.</li>
+    <li><b>봄 조개</b> — 3월부터 6월 사이에는 바다에 따라 패류독소가 생겨요. 끓여도 없어지지 않으니 직접 캐 먹지 않아요.</li>
+    <li><b>여름 해산물</b> — 비브리오균은 바닷물이 따뜻할 때 늘어요. 흐르는 수돗물에 씻고, 간이 안 좋은 사람은 날것을 피해요.</li>
+    <li><b>복어</b> — 독이 있어서 자격이 있는 사람이 손질한 것만 먹어요.</li>
+    <li><b>두릅·고사리 같은 봄나물</b> — 끓는 물에 데친 뒤 찬물에 담갔다가 먹어요.</li>
+    <li><b>매실·감자</b> — 덜 익은 매실은 날로 먹지 않고, 감자는 싹과 푸른 부분을 넉넉히 도려내요.</li>
+  </ul>
+</section>
+
+<section class="card faq">
+  <h2>자주 묻는 질문</h2>
+  <details><summary>달력에 2027년 날짜도 넣을 수 있나요?</summary>
+    <p>네. 「날짜 칸·연도」에서 2027년을 고르면 달마다 날짜와 공휴일, 대체공휴일이 함께 들어가요. 「열두 장」으로 두면 1월부터 12월까지 한 번에 PDF로 받아요.</p></details>
+  <details><summary>딸기는 원래 봄 과일 아닌가요?</summary>
+    <p>밭에서 기르면 5월 무렵에 익어요. 요즘은 대부분 비닐하우스에서 길러서 12월부터 나오고 1~3월에 가장 많아요. 그래서 이 달력에서는 겨울부터 한창으로 봤어요.</p></details>
+  <details><summary>꽃게는 봄과 가을 중 언제가 좋아요?</summary>
+    <p>둘 다 제철이에요. 봄에는 알이 찬 암게, 가을에는 살이 오른 수게를 골라요. 배딱지가 둥글면 암게, 좁고 뾰족하면 수게예요.</p></details>
+  <details><summary>다른 달력과 제철이 다르게 나와요.</summary>
+    <p>제철에는 하나로 정해진 기준이 없어요. 산지와 기르는 방법, 그해 날씨에 따라 한 달쯤 앞뒤로 움직여요. 이름을 누르면 정부가 어느 달에 뽑았는지도 볼 수 있어요.</p></details>
+  <details><summary>찍어 둔 도장은 어디에 저장되나요?</summary>
+    <p>지금 쓰는 브라우저에만 남아요. 서버로 보내지 않아서 다른 기기에서는 보이지 않고, 방문 기록을 지우면 함께 지워질 수 있어요.</p></details>
+  <details><summary>인쇄하면 가장자리가 잘려요.</summary>
+    <p>인쇄 창에서 배율을 「용지에 맞춤」으로 바꾸고 용지를 A4 세로로 고르세요. 색 잉크가 아까우면 흑백으로 인쇄해도 글자와 그림이 구분돼요.</p></details>
+</section>
+
+<section class="card">
+  <h2>같이 보면 좋은 도구</h2>
+  <div class="rel"><a href="https://hwj-hub.github.io/menu_picker/" target="_blank" rel="noopener">메뉴 추천</a><a href="https://hwj-hub.github.io/calendar_maker/" target="_blank" rel="noopener">달력 만들기</a><a href="https://hwj-hub.github.io/jesa_table/" target="_blank" rel="noopener">제사상 차림표</a><a href="https://hwj-hub.github.io/travel_checklist/" target="_blank" rel="noopener">여행 준비물 체크리스트</a><a href="https://hwj-hub.github.io/weather_outfit/" target="_blank" rel="noopener">기온별 옷차림</a><a href="https://hwj-hub.github.io/egg_timer/" target="_blank" rel="noopener">계란 삶는 시간 타이머</a></div>
+</section>
+</div>
+
+<footer>제철음식 달력 · 무료 · 회원가입 없음<br>제철은 산지와 날씨에 따라 달라져요. 음식 알레르기가 있으면 재료를 꼭 확인하세요.</footer>
+</div>
+
+<!-- 자세히 창 -->
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTt"><div id="shBox"><div id="shBody"></div>
+  <div class="actions"><button class="btn pri" id="shEat" type="button"></button><button class="btn" id="shShare" type="button">링크 보내기</button></div>
+  <button id="shX" type="button" aria-label="닫기">✕</button></div></div>
+
+<!-- 광고 자리 ④ 하단 오버형 · 320×50 — 아래쪽 안내 글을 읽는 구간에서만 올라온다 -->
+<div id="anchor"><span class="amk">광고</span><div class="ad-slot" id="ad-anchor"></div>
+  <button class="axl" id="anchorX" type="button" aria-label="광고 닫기">✕</button></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+/* ════════════════════════════════════════════════════════════
+   제철음식 달력 — 라이브러리 없이 순수 JS, 서버 없음
+   달 → 한창·시작·끝물 그림 카드 · 이름으로 찾기 · 제철 밥상 · A4 달력(PDF·PNG) · 도장
+   찍은 도장은 이 브라우저(localStorage)에만 남는다
+   ════════════════════════════════════════════════════════════ */
+const $ = id => document.getElementById(id);
+const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const esc = s => String(s).replace(/[&<>"']/g, c => ESC[c]);
+let toastT = 0;
+function toast(msg, ms) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms || 2600);
+}
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+
+function copyText(text, okMsg) {
+  const done = () => toast(okMsg || '복사했어요.');
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done)); return; }
+  } catch (e) { /* 아래로 */ }
+  fallbackCopy(text, done);
+}
+const canvasBlob = (cv, type, q) => new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error('toBlob')), type || 'image/png', q));
+function download(blob, name) {
+  if (IA.on) { downloadInApp(blob, name); return; }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name; a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem('seasonal_food.' + k) || 'null'); localStorage.setItem('seasonal_food.' + k, JSON.stringify(v)); } catch (e) { return null; } }
+
+const baseUrl = () => location.href.split('#')[0].split('?')[0];
+/* 받침에 맞는 조사 — josa('딸기','은','는') */
+const josa = (w, a, b) => { const c = w.charCodeAt(w.length - 1) - 0xAC00; return w + (c >= 0 && c < 11172 && c % 28 ? a : b); };
+const jro = w => { const c = (w.charCodeAt(w.length - 1) - 0xAC00) % 28; return w + (c && c !== 8 ? '으로' : '로'); };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ════════════════════════════════════════════════════════════
+   제철 자료 — 한 줄에 하나
+   id|이름|갈래|1~12월(0 없음 · 1 나옴 · 2 한창)|그림|다른 이름|고르기|보관|먹기(k 국·탕 m 으뜸 요리 s 반찬 d 후식·간식)|한마디|자주 찾는 정도
+   해양수산부 「이달의 수산물」(2018.2~2026.12)과 농식품부 농식품정보누리 「이달의 제철 농산물」에 뽑힌 달은 모두 1 이상이다(시험에서 확인)
+   ════════════════════════════════════════════════════════════ */
+const RAW = `
+gul|굴|sea|221000000122|oyster|생굴,석화|살이 통통하고 가장자리 검은 테가 또렷한 것|바닷물 봉지째 냉장, 이틀 안에|k굴국밥,k매생이굴국,m굴밥,m굴전,s굴무침|날로 먹기 불안하면 속까지 익혀요. 85도에서 1분 넘게 끓이면 안심이에요.|3
+kkomak|꼬막|sea|222000000012|cockle|새꼬막,참꼬막,피꼬막|껍데기 골이 또렷하고 입을 꼭 다문 것|물기 빼고 냉장, 하루 이틀 안에|m꼬막비빔밥,s꼬막무침,s양념꼬막|삶을 때 한쪽으로 저어 주면 살이 한쪽 껍데기에 붙어 까기 쉬워요.|3
+honghap|홍합|sea|221000000012|mussel|담치|껍데기가 깨지지 않고 윤기 나는 것|수염을 떼지 말고 냉장, 하루 안에|k홍합탕,k홍합미역국,m홍합밥|봄에는 바다에 따라 패류독소가 생겨요. 직접 따 먹지 않아요.|2
+garibi|가리비|sea|110000000122|scallop|홍가리비,해만가리비|들었을 때 묵직하고 건드리면 입을 다무는 것|젖은 신문지로 덮어 냉장, 하루 안에|m가리비찜,m가리비구이,k가리비탕|5분쯤만 쪄요. 오래 찌면 질겨져요.|2
+bajirak|바지락|sea|012220000000|clam:#c9b48a|조개|껍데기 무늬가 또렷하고 입을 다문 것|해감한 뒤 물기 빼서 냉동|k바지락칼국수,k바지락국,m바지락술찜,s바지락볶음|소금물에 담가 어둡게 두면 모래를 뱉어요.|2
+kijogae|키조개|sea|001222000000|penshell||껍데기가 크고 묵직한 것, 관자가 뽀얀 것|관자만 떼어 냉장, 오래 두면 냉동|m관자구이,m키조개삼합,k키조개미역국|관자는 겉만 살짝 익혀야 부드러워요.|1
+saejogae|새조개|sea|222000000001|clam:#e6d3b0|새조개샤브샤브|속살이 두툼하고 초콜릿빛이 진한 것|손질한 것은 냉장, 그날 먹기|m새조개샤브샤브,s새조개무침|끓는 국물에 10초쯤만 담갔다 먹어요.|1
+pijogae|피조개|sea|222000000001|cockle:#8a5a44||입을 꼭 다물고 묵직한 것|젖은 신문지로 덮어 냉장, 하루 안에|s피조개무침,m피조개숙회|꼬막보다 크고 골이 더 많아요.|0
+jeonbok|전복|sea|111112221111|abalone||살이 껍데기 밖으로 나올 만큼 통통한 것|솔로 닦아 냉장, 남으면 손질해 냉동|m전복죽,m전복버터구이,k전복삼계탕|기르는 전복이 많아 한 해 내내 나와요.|2
+meongge|멍게|sea|012221000000|meongge|우렁쉥이|붉은빛이 진하고 만지면 단단한 것|손질해 냉장, 그날 먹기|m멍게비빔밥,s멍게무침|봄에서 초여름으로 갈수록 향이 진해져요.|1
+mideodeok|미더덕|sea|001220000000|mideodeok|오만둥이|겉이 황갈색이고 통통한 것|씻어서 물기 빼고 냉동|m미더덕찜,k미더덕된장찌개|안의 뜨거운 물에 데기 쉬워요. 한 김 식혀 먹어요.|0
+haesam|해삼|sea|221000000012|haesam||돌기가 또렷하고 만지면 단단한 것|손질해 냉장, 그날 먹기|s해삼초회,m해삼덮밥|손으로 오래 만지면 흐물흐물해져요.|0
+muneo|문어|sea|000000222100|octo:#b4553f|참문어|빨판이 또렷하고 만지면 달라붙는 것|삶아서 냉장, 남으면 썰어 냉동|m문어숙회,m문어밥,s문어초무침|굵은소금이나 밀가루로 문질러 씻어요.|1
+nakji|낙지|sea|001110001221|octo:#c9a08c|세발낙지,뻘낙지|다리가 온전하고 잿빛이 도는 것|손질해 물기 빼고 냉동|m낙지볶음,k연포탕,m낙지덮밥|센 불에서 짧게 볶아야 질기지 않아요.|2
+jukkumi|주꾸미|sea|012210001110|octo:#a98672|쭈꾸미|다리가 온전하고 눈이 맑은 것|손질해 물기 빼고 냉동|m주꾸미볶음,m주꾸미샤브샤브,s주꾸미숙회|봄에는 알이 차고, 가을에는 작고 부드러워요.|3
+ojingeo|오징어|sea|000000122210|squid:#d9a39a|살오징어,총알오징어|몸통이 초콜릿빛이고 탄탄한 것|내장을 빼고 씻어 냉동|k오징어무국,m오징어볶음,m오징어숙회,s오징어채소무침|껍질에 투명한 빛이 돌면 싱싱해요.|2
+gabojingeo|갑오징어|sea|000122001110|cuttle||몸통이 도톰하고 눈이 맑은 것|뼈를 빼고 손질해 냉동|m갑오징어볶음,m갑오징어숙회|봄에는 크고, 가을에는 작은 것이 많이 나와요.|1
+hanchi|한치|sea|000001222000|squid:#f0d9d2|한치물회|몸이 투명하고 다리가 짧은 것|손질해 냉장, 남으면 냉동|m한치물회,m한치덮밥|오징어보다 다리가 훨씬 짧아요.|1
+kkotge|꽃게|sea|000221012210|crab:#6f8a86|암꽃게,수꽃게,꽃게탕|들었을 때 묵직하고 배가 희고 단단한 것|한 마리씩 싸서 냉동|k꽃게탕,m꽃게찜,s양념게장,s간장게장|봄에는 알 찬 암게, 가을에는 살 오른 수게를 골라요.|3
+daege|대게|sea|222110000001|crab2:#d98b55|영덕대게,박달대게|배를 눌러 단단하고 다리가 온전한 것|쪄서 식힌 뒤 살만 발라 냉동|m대게찜,m대게볶음밥,k대게탕|배가 위로 가게 놓고 쪄야 장이 흘러나오지 않아요.|3
+honge|홍게|sea|222110001122|crab2:#cf4a35|붉은대게|다리가 다 붙어 있고 묵직한 것|쪄서 식힌 뒤 살만 발라 냉동|m홍게찜,k홍게탕,k홍게라면|대게보다 짭짤하고 값이 싸서 국물 요리에도 좋아요.|3
+daeha|대하·새우|sea|000000012210|shrimp|새우,대하,흰다리새우|껍데기가 투명하고 머리가 단단히 붙은 것|머리와 몸통을 나눠 냉동|m새우소금구이,m새우버터구이,s새우장,k새우탕|대하는 수염이 몸길이보다 훨씬 길어요.|3
+bangeo|방어|sea|220000000012|fish:#3f6f94:#f4e7b8:band|대방어|큰 것일수록 기름지고, 살빛이 또렷한 것|회는 그날, 남은 살은 냉동해 구이로|m방어회,m방어구이,k방어매운탕,s방어김치찜|몸집이 클수록 기름이 올라요. 8kg이 넘으면 대방어라고 불러요.|3
+daegu|대구|sea|210000000012|fish:#8d8260:#f1ead6:spot||눈이 맑고 배가 단단한 것|토막 내어 소금을 살짝 뿌려 냉동|k대구탕,k대구맑은탕,m대구전,m대구찜|익히면 살이 잘 부서져서 국물이 끓은 뒤에 넣어요.|2
+agwi|아귀|sea|221000000012|angler|아구|살이 단단하고 빛깔이 맑은 것|토막 내어 냉동|m아귀찜,k아귀탕,m아귀수육|콩나물은 뚜껑을 처음부터 끝까지 열고 익혀요.|1
+mulmegi|물메기|sea|220000000012|angler:#a08d78|꼼치|살에 탄력이 있고 냄새가 없는 것|그날 끓이고, 남으면 냉동|k물메기탕|살이 부드러워 맑은탕으로 짧게 끓여요.|0
+gwamegi|과메기|sea|210000000012|gwamegi|꽁치과메기,청어과메기|윤기가 흐르고 붉은빛이 맑은 것|한 번 먹을 만큼씩 싸서 냉동|m과메기쌈,s과메기무침|김이나 배추에 물미역, 마늘종을 얹어 싸 먹어요.|2
+bogeo|복어|sea|221000000012|puffer|복국,복지리|손질된 것만 사요|손질된 것은 냉장, 그날 먹기|k복국,m복어튀김|독이 있어요. 집에서 손질하지 말고 자격 있는 사람이 다룬 것만 먹어요.|0
+dodari|도다리|sea|012210000000|flat:#8c7a55|도다리쑥국,문치가자미|몸이 도톰하고 배가 하얀 것|내장을 빼고 냉장, 하루 안에|k도다리쑥국,m도다리회,m도다리조림|도다리쑥국의 주인공은 쑥이에요. 여린 봄 쑥을 써요.|2
+gajami|가자미|sea|001222000000|flat:#a3865c|참가자미,기름가자미|배가 하얗고 살이 단단한 것|꾸덕하게 말려 냉동|m가자미구이,s가자미조림,k가자미미역국|물기를 닦고 구워야 살이 부서지지 않아요.|1
+sungeo|숭어|sea|222200000001|fish:#6f7f86:#eef0ea|참숭어,가숭어|비늘에 윤기가 돌고 눈이 맑은 것|회는 그날, 남은 살은 냉동|m숭어회,m숭어구이,k숭어매운탕|겨울과 이른 봄에 살이 단단해요.|0
+samchi|삼치|sea|210000001222|fish:#4c6b80:#eef2ee:spot||배가 단단하고 등빛이 푸른 것|소금을 뿌려 물기를 닦고 냉동|m삼치구이,m삼치조림,m삼치데리야키|살이 무르니 자주 뒤집지 않아요.|2
+godeungeo|고등어|sea|100000002221|fish:#2f5f7c:#f3f1e4:wave||등 무늬가 또렷하고 배가 단단한 것|소금을 뿌려 한 토막씩 냉동|m고등어구이,m고등어무조림,s고등어김치찜|상온에 오래 두면 탈이 나기 쉬워요. 사 오면 바로 냉장해요.|3
+galchi|갈치|sea|000000122210|ribbon||은빛이 벗겨지지 않은 것|토막 내어 소금을 뿌려 냉동|m갈치조림,m갈치구이,k갈치국|은빛 가루는 긁어내고 구우면 비린내가 덜해요.|2
+jeoneo|전어|sea|000000012210|fish:#5b7f8c:#eef1ea:dots|가을전어|비늘이 많이 붙어 있고 배가 단단한 것|그날 먹기, 남으면 냉동|m전어구이,m전어회무침|잔가시째 먹으니 어린아이에게는 살만 발라 줘요.|3
+jogi|조기|sea|100000001221|fish:#c9a94c:#f7ecc0|참조기,굴비|배가 노랗고 살이 단단한 것|소금을 뿌려 말리거나 냉동|m조기구이,k조기매운탕,m조기조림|소금에 절여 말린 것이 굴비예요.|1
+mineo|민어|sea|000001221000|fish:#8f9aa3:#f0ede4||살이 단단하고 붉은빛이 맑은 것|부위별로 나눠 냉동|k민어탕,m민어전,m민어회|복날 무렵에 많이 찾는 여름 생선이에요.|1
+byeongeo|병어|sea|000122100000|pomfret||은빛이 돌고 살이 단단한 것|한 마리씩 싸서 냉동|m병어조림,m병어구이,m병어회|뼈가 무르고 살이 부드러워 조림에 잘 맞아요.|1
+domi|도미|sea|112211111111|fish:#d9705f:#fbe3d6:dots|참돔,돔|붉은빛이 맑고 눈이 투명한 것|비늘과 내장을 빼고 냉장, 이틀 안에|m도미찜,m도미구이,k도미미역국|기르는 도미가 많아 한 해 내내 볼 수 있어요.|1
+ureok|우럭|sea|111122111111|fish:#5e5648:#d9cfb8:spot|조피볼락|눈이 맑고 살이 단단한 것|비늘과 내장을 빼고 냉장, 이틀 안에|k우럭매운탕,m우럭찜,m우럭회|기르는 우럭이 많아 한 해 내내 볼 수 있어요.|1
+gwangeo|광어|sea|221111111122|flat:#7f7048|넙치|살이 도톰하고 상처가 없는 것|회는 그날, 남은 살은 냉동해 전으로|m광어회,m광어전,k광어매운탕,k광어미역국|눈이 왼쪽에 몰려 있으면 광어, 오른쪽이면 도다리·가자미예요.|2
+myeolchi|멸치|sea|001220001100|smallfish|생멸치,햇멸치|은빛이 살아 있고 부서지지 않은 것|생멸치는 그날, 마른 멸치는 냉동|m멸치쌈밥,s멸치볶음,m멸치회무침|봄에는 굵은 생멸치를 조림이나 회무침으로 먹어요.|1
+songeo|송어|sea|221000000001|fish:#8a9c94:#f3b59a:dots||살이 주황빛으로 또렷한 것|회는 그날, 남은 살은 냉동|m송어회,m송어구이|강원도 산골 양식장에서 겨울에 많이 찾아요.|0
+jangeo|민물장어|sea|111112221111|eel:#4f4a3d|장어,뱀장어,풍천장어|살이 도톰하고 껍질에 윤기가 도는 것|손질된 것은 냉장, 이틀 안에|m장어구이,m장어덮밥,k장어탕|시중 장어는 대부분 기른 것이라 한 해 내내 나와요.|1
+gaetjangeo|갯장어|sea|000001221000|eel:#8b8f86|하모,하모샤브샤브|살이 하얗고 단단한 것|손질된 것은 그날 먹기|m갯장어샤브샤브,m갯장어회|잔가시가 많아 촘촘히 칼집을 넣은 것을 사요.|0
+bungjangeo|붕장어|sea|000001222100|eel:#7a6248|아나고,바다장어|살이 희고 탄력 있는 것|손질해 한 번 먹을 만큼 냉동|m붕장어구이,k장어탕,m붕장어튀김|옆구리에 흰 점이 줄지어 있어요.|0
+imyeonsu|임연수어|sea|012210000000|fish:#7d8f7a:#efe8cf:stripe|이면수|껍질 줄무늬가 또렷한 것|반으로 갈라 소금을 뿌려 냉동|m임연수구이,s임연수조림|껍질이 맛있어서 껍질 쪽을 바삭하게 구워요.|0
+hongeo|홍어|sea|222200000112|ray|참홍어|살에 탄력이 있고 붉은빛이 맑은 것|한 번 먹을 만큼씩 싸서 냉동|m홍어찜,s홍어무침,k홍어앳국|삭힌 정도가 가게마다 달라요. 처음이면 덜 삭힌 것을 골라요.|0
+dorumuk|도루묵|sea|000000000122|smallfish:#c2a36a|도루묵알|배가 볼록하고 단단한 것|한 번 먹을 만큼씩 냉동|m도루묵찌개,m도루묵구이|알이 꽉 찬 때는 11월 말부터예요.|0
+cheongeo|청어|sea|211110000012|fish:#3f7a8a:#f0f3ec||비늘이 반짝이고 배가 단단한 것|소금을 뿌려 냉동|m청어구이,s청어조림|잔가시가 많아 칼집을 촘촘히 내서 구워요.|0
+jeongaengi|전갱이|sea|000012210000|fish:#5f8a78:#f0ecd6:stripe|아지|꼬리 쪽 단단한 비늘이 또렷한 것|내장을 빼고 냉장, 이틀 안에|m전갱이구이,m전갱이튀김|꼬리 쪽 가시 비늘을 먼저 떼고 요리해요.|0
+nongeo|농어|sea|000012221000|fish:#7b8c98:#f2f2ec||살이 희고 단단한 것|회는 그날, 남은 살은 냉동|m농어회,m농어구이,k농어매운탕|여름에 살이 올라요.|0
+seodae|서대|sea|000012210000|flat:#b08b6a:long|서대회|몸이 도톰하고 상처가 없는 것|꾸덕하게 말려 냉동|m서대회무침,s서대조림|여수에서 막걸리 식초로 무쳐 먹는 생선이에요.|0
+seongge|성게|sea|000012210000|urchin|성게알,우니|알이 노랗고 모양이 흐트러지지 않은 것|냉장, 그날 먹기|k성게미역국,m성게비빔밥|미역국에는 불을 끄기 직전에 넣어요.|1
+mikkuraji|미꾸라지|sea|000000122210|eel:#6b5a3c:s|추어탕|힘차게 움직이는 것|손질해 바로 끓이고, 남은 탕은 냉동|k추어탕,m미꾸라지튀김|가을이 되면 살이 올라요.|0
+jaecheop|재첩|sea|000122001100|cockle:#4a4438|재첩국|껍데기에 윤기가 돌고 입을 다문 것|해감해 삶은 뒤 국물째 냉동|k재첩국,s재첩회무침|섬진강 하구가 이름난 곳이에요.|0
+daseulgi|다슬기|sea|000012210000|snail|올갱이,고디|껍데기가 깨지지 않은 것|해감해 삶은 뒤 살만 냉동|k다슬기국,s다슬기무침|된장을 풀고 아욱이나 부추를 넣어 끓여요.|0
+gim|김|sea|221000000012|gim|물김,햇김|검고 윤기가 나며 구멍이 적은 것|밀봉해서 냉동|s김구이,s김무침,m김밥,k물김국|햇김은 12월부터 나와요. 살짝 구우면 초록빛이 돌아요.|1
+maesaengi|매생이|sea|220000000002|maesaengi|매생이굴국|검푸른 빛이 진하고 윤기 나는 것|한 재기씩 싸서 냉동|k매생이국,m매생이전,k매생이떡국|김이 잘 안 나서 뜨거운 줄 모르고 데기 쉬워요.|2
+miyeok|물미역|sea|222100000001|miyeok|미역,쇠미역|잎이 두껍고 윤기 나는 것|데쳐서 물기 짜고 냉동|s물미역초무침,k생미역국,s물미역쌈|끓는 물에 넣자마자 초록빛으로 바뀌면 건져요.|1
+dasima|다시마|sea|000122100000|dasima|생다시마,쌈다시마|두껍고 빛깔이 검은 것|마른 것은 서늘한 곳, 염장은 냉장|s다시마쌈,s다시마튀각|국물을 낼 때는 끓기 시작하면 건져요.|0
+tot|톳|sea|012220000000|tot|톳나물|굵기가 고르고 윤기 나는 것|데쳐서 물기 짜고 냉동|s톳두부무침,m톳밥|데친 물은 버리고 먹어요.|0
+naengi|냉이|veg|012100000000|herb:#5f9a4a:root:냉이|봄나물,냉이국|잎이 짙은 초록이고 뿌리가 곧은 것|흙째 종이에 싸서 냉장, 데쳐서 냉동|k냉이된장국,s냉이무침,m냉이비빔밥|뿌리 쪽 흙은 물에 잠깐 담갔다가 긁어내요.|3
+dallae|달래|veg|012200000000|dallae|봄나물,달래장|알뿌리가 둥글고 매끈한 것|물을 살짝 뿌려 종이에 싸서 냉장|s달래무침,s달래장,k달래된장찌개|알뿌리가 굵으면 칼등으로 눌러 무쳐요.|2
+ssuk|쑥|veg|002210000000|herb:#7ba06a:soft|봄나물,쑥국|잎이 여리고 뒷면이 하얀 것|데쳐서 물기 짜고 냉동|k쑥국,d쑥버무리,d쑥떡,k도다리쑥국|길가나 논밭 둑의 쑥은 캐지 않아요.|2
+bomdong|봄동|veg|222000000001|bomdong|봄동겉절이|잎이 옆으로 퍼지고 속잎이 노란 것|종이에 싸서 냉장, 일주일 안에|s봄동겉절이,m봄동전,k봄동된장국|먹기 바로 전에 무쳐야 숨이 죽지 않아요.|2
+sigeumchi|시금치|veg|221000000012|herb:#3f8a45:pink|섬초,포항초,남해초|길이가 짧고 뿌리 쪽이 붉은 것|젖은 종이에 싸서 세워 냉장|s시금치무침,k시금치된장국,m시금치카레|겨울 섬초는 키가 작고 단맛이 진해요.|2
+minari|미나리|veg|112210000011|herb:#58a34c:tall|돌미나리,청도미나리|줄기가 굵지 않고 잎이 고른 것|젖은 종이로 밑동을 감싸 세워 냉장|s미나리무침,m미나리전,m미나리삼겹살,s미나리초무침|식초를 푼 물에 담갔다 씻어요.|2
+dureup|두릅|veg|000210000000|dureup|참두릅,땅두릅|순이 굵고 잎이 덜 핀 것|데쳐서 물에 담가 냉장, 이틀 안에|s두릅숙회,m두릅튀김,s두릅장아찌|날로 먹지 말고 꼭 데쳐요. 밑동부터 넣어요.|2
+chwi|취나물|veg|001220000000|herb:#4f9050:wide|참취,봄나물|잎이 밝은 연두색이고 부드러운 것|데쳐서 물기 짜고 냉동|s취나물무침,m취나물밥|데친 뒤 들기름에 무치면 향이 살아요.|1
+dolnamul|돌나물|veg|002210000000|dolnamul|돈나물|잎이 통통하고 짧은 것|씻지 말고 통에 담아 냉장|s돌나물무침,k돌나물물김치|세게 주무르면 풋내가 나요. 양념을 끼얹기만 해요.|0
+sseumbagwi|씀바귀|veg|002200000000|herb:#6f9a55:root|고들빼기|뿌리가 가늘고 고른 것|데쳐서 찬물에 우린 뒤 냉장|s씀바귀무침|찬물에 하룻밤 담가 두면 쓴맛이 줄어요.|0
+gomchwi|곰취|veg|000121000000|gomchwi|곰취쌈|잎이 부드럽고 찢어지지 않은 것|젖은 종이에 싸서 냉장|m곰취쌈밥,s곰취장아찌|산에서 비슷한 독초와 헷갈리기 쉬워요. 산 것만 먹어요.|0
+bangpung|방풍나물|veg|002210000000|herb:#5b9466:wide|갯방풍|잎이 두껍지 않고 줄기가 여린 것|데쳐서 물기 짜고 냉동|s방풍나물무침,m방풍나물전|굵은 줄기는 떼고 데쳐요.|0
+deodeok|더덕|veg|112200000111|root:#d8bf93:thin||굵고 곧으며 주름이 얕은 것|흙째 종이에 싸서 냉장|m더덕구이,s더덕무침|소금물에 잠깐 담그면 쓴맛이 줄어요.|1
+juksun|죽순|veg|000122000000|juksun||껍질에 윤기가 있고 묵직한 것|삶아서 물에 담가 냉장|s죽순볶음,s죽순들깨무침|쌀뜨물에 삶아 아린 맛을 빼요.|0
+maneul|마늘|veg|000022100000|garlic|햇마늘,마늘종|단단하고 껍질이 잘 마른 것|망에 담아 바람이 통하는 곳|s마늘장아찌,s마늘종볶음,m마늘통닭|햇마늘은 물기가 많아 장아찌에 좋아요.|1
+yangpa|양파|veg|000122100000|onion|햇양파|껍질이 잘 마르고 단단한 것|하나씩 떼어 서늘하고 바람 통하는 곳|s양파장아찌,m양파덮밥,k양파수프|햇양파는 물기가 많아 오래 두지 못해요.|1
+yangbaechu|양배추|veg|110112000112|cabbage|겨울양배추|겉잎이 연한 초록이고 묵직한 것|심을 도려내고 겉잎으로 싸서 냉장|m양배추쌈밥,s양배추볶음,m양배추전|채 썰어 찬물에 담그면 아삭해져요.|1
+oi|오이|veg|000122210000|cuke||가시가 또렷하고 굵기가 고른 것|물기를 닦아 종이에 싸서 세워 냉장|s오이소박이,s오이무침,k오이냉국|쓴맛이 나는 꼭지 쪽은 잘라 내요.|2
+aehobak|애호박|veg|000012221000|zucchini|호박|연두색이 고르고 묵직한 것|종이에 싸서 냉장, 일주일 안에|s애호박볶음,m애호박전,k애호박찌개|새우젓으로 간하면 잘 어울려요.|1
+yeolmu|열무|veg|000012220000|yeolmu|열무김치|줄기가 도톰하고 잎이 여린 것|젖은 종이에 싸서 냉장, 이틀 안에|s열무김치,m열무비빔밥,m열무국수|살살 다뤄야 풋내가 나지 않아요.|1
+gamja|감자|veg|000012210000|potato|햇감자,하지감자|싹이 없고 초록빛이 돌지 않는 것|상자에 담아 어둡고 서늘한 곳|m감자전,s감자조림,d찐감자,k감자국|싹이 난 곳과 초록빛이 도는 곳은 깊이 도려내요.|2
+gochu|풋고추|veg|000011222100|chili|고추,꽈리고추|꼭지가 싱싱하고 곧은 것|씻지 말고 종이에 싸서 냉장|s풋고추된장무침,s꽈리고추찜|매운 고추를 만진 손으로 눈을 비비지 않아요.|0
+gaji|가지|veg|000001222000|eggplant||보랏빛이 진하고 꼭지 가시가 또렷한 것|종이에 싸서 서늘한 곳, 사흘 안에|s가지무침,m가지튀김,m가지밥,s가지볶음|찐 뒤 꼭 짜지 말고 손으로 찢어 무쳐요.|1
+tomato|토마토|veg|000122210000|tomato|방울토마토,대저토마토|꼭지가 싱싱하고 단단한 것|덜 익은 것은 상온, 익으면 냉장|m토마토달걀볶음,d토마토주스,k토마토스튜|익혀서 기름과 함께 먹어도 맛있어요.|2
+paprika|파프리카|veg|000012221000|paprika|피망|윤기가 돌고 꼭지가 마르지 않은 것|물기를 닦아 봉지에 담아 냉장|s파프리카잡채,d파프리카스틱|빨강이 노랑보다 단맛이 나요.|0
+oksusu|옥수수|veg|000001221000|corn|초당옥수수,찰옥수수|수염이 갈색이고 알이 촘촘한 것|삶아서 식힌 뒤 하나씩 냉동|d찐옥수수,m옥수수전,m옥수수밥|따고 나면 단맛이 빨리 줄어요. 사 온 날 쪄요.|3
+chamnamul|참나물|veg|000000122100|herb:#4a9a52:tall||잎이 짙고 줄기가 가는 것|젖은 종이에 싸서 냉장|s참나물무침,m참나물파스타|데치지 않고 날로 무쳐도 돼요.|0
+goguma|고구마|veg|110000012221|sweetpotato|군고구마,밤고구마,호박고구마,꿀고구마|겉이 매끈하고 상처가 없는 것|상자에 담아 12~15도, 냉장은 피해요|d군고구마,d고구마맛탕,s고구마줄기볶음,m고구마밥|갓 캔 것보다 몇 주 묵힌 것이 더 달아요.|3
+toran|토란|veg|000000002210|toran|토란국|흙이 묻어 있고 둥근 것|흙째 종이에 싸서 서늘한 곳|k토란국,s토란조림|맨손으로 까면 가려워요. 장갑을 껴요.|0
+danhobak|단호박|veg|000000012210|pumpkin:#3f6b3a|미니단호박|묵직하고 꼭지가 바싹 마른 것|통째로 서늘한 곳, 자르면 씨를 빼고 냉장|d단호박찜,k단호박죽,m단호박오리찜,s단호박샐러드|전자레인지에 3분쯤 돌리면 자르기 쉬워요.|2
+neulgeunhobak|늙은호박|veg|000000000221|pumpkin:#e0963c|호박죽,청둥호박|골이 깊고 하얀 가루가 낀 것|통째로 바람이 통하는 곳|k호박죽,m호박고지떡,m늙은호박전|채 썰어 부침개로 부쳐도 달아요.|1
+mu|무|veg|221000000222|radish|겨울무,가을무,월동무|묵직하고 매끈하며 무청이 싱싱한 것|잎을 자르고 종이에 싸서 냉장|k소고기무국,s무생채,s무나물,k동치미|위쪽은 달아서 생채로, 아래쪽은 매워서 국으로 써요.|3
+baechu|배추|veg|100000000122|napa|김장배추,알배추|속이 노랗고 들었을 때 묵직한 것|종이에 싸서 뿌리가 아래로 가게 세워 두기|s배추겉절이,k배추된장국,m배추전,m밀푀유나베|김장은 배추를 절이고 물기를 충분히 빼는 것이 반이에요.|3
+daepa|대파|veg|221000000112|leek|겨울대파|흰 줄기가 길고 단단한 것|종이에 싸서 세워 냉장, 썰어서 냉동|k대파육개장,m대파구이,s파김치|겨울 대파는 구우면 단맛이 올라와요.|2
+danggeun|당근|veg|221000010012|carrot|겨울당근,구좌당근|주황빛이 진하고 매끈한 것|흙째 종이에 싸서 냉장|s당근라페,m당근김밥,d당근주스|기름에 볶으면 색과 단맛이 살아나요.|1
+ueong|우엉|veg|211000000012|root:#8a6a4a:long||굵기가 고르고 잔뿌리가 적은 것|흙째 종이에 싸서 냉장|s우엉조림,m우엉김밥,m우엉잡채|썰어서 식초 물에 담그면 색이 변하지 않아요.|1
+yeongeun|연근|veg|221000000122|lotus||구멍이 고르고 흙이 묻은 것|흙째 종이에 싸서 냉장, 자르면 랩으로|s연근조림,m연근전,d연근칩|식초 물에 데치면 아삭하고 하얘요.|2
+broccoli|브로콜리|veg|221000000012|broccoli||봉오리가 촘촘하고 초록빛이 고른 것|데쳐서 물기 빼고 냉동|s브로콜리초무침,k브로콜리수프|소금물에 거꾸로 담가 두면 속까지 씻겨요.|0
+saenggang|생강|veg|000000000221|ginger|햇생강,생강청|단단하고 황토빛이 고른 것|흙째 서늘한 곳, 다져서 냉동|d생강차,d생강청|껍질은 숟가락으로 긁으면 잘 벗겨져요.|0
+ttalgi|딸기|fruit|222110000012|strawberry|설향,딸기농장|꼭지가 마르지 않고 끝까지 붉은 것|씻지 말고 겹치지 않게 담아 냉장|d생딸기,d딸기라떼,d딸기샌드위치|옛날에는 늦봄 과일이었지만, 요즘은 하우스에서 길러 겨울이 한창이에요.|3
+gyul|귤|fruit|210000000122|citrus:#f39a2d|감귤,노지감귤,밀감|껍질이 얇고 단단하며 크기에 비해 묵직한 것|한 겹으로 펴서 서늘한 곳|d귤,d귤청,d귤젤리|상자째 샀다면 무른 것부터 골라내요.|3
+hallabong|한라봉|fruit|222100000001|hallabong|만감류|껍질이 들뜨지 않고 묵직한 것|서늘한 곳에 두면 신맛이 빠져요|d한라봉,d한라봉에이드,s한라봉샐러드|시면 며칠 두었다 먹어요.|2
+cheonhyehyang|천혜향|fruit|122100000000|citrus:#f0a63c:flat||껍질이 얇고 말랑한 것|냉장, 열흘 안에|d천혜향|껍질이 얇아 상처 난 것부터 먹어요.|1
+redhyang|레드향|fruit|220000000001|citrus:#e8702a:flat||붉은빛이 돌고 껍질이 들뜨지 않은 것|냉장, 열흘 안에|d레드향|납작한 모양이고 알갱이가 굵어요.|1
+chamoe|참외|fruit|001222100000|chamoe||노란빛이 진하고 골이 또렷한 것|종이에 싸서 냉장, 일주일 안에|d참외,s참외장아찌,s참외샐러드|물에 띄웠을 때 많이 뜨는 것이 잘 익은 것이에요.|2
+subak|수박|fruit|000012220000|watermelon||줄무늬가 또렷하고 배꼽이 작은 것|자른 뒤에는 통에 담아 냉장|d수박화채,d수박,s수박껍질무침|껍질째 랩만 씌우지 말고 속만 잘라 담아 두면 편해요.|3
+maesil|매실|fruit|000012000000|roundf:#8fbf4a|청매실,황매실,매실청|알이 고르고 상처가 없는 것|사 온 날 바로 담그기|d매실청,s매실장아찌|덜 익은 매실은 날로 먹지 않아요.|2
+salgu|살구|fruit|000002100000|roundf:#f2a34a:crease||주황빛이 고르고 말랑한 것|덜 익은 것은 상온, 익으면 냉장|d살구,d살구잼|나오는 때가 짧아요. 보이면 바로 사요.|1
+bokbunja|복분자|fruit|000002100000|berry:#4a2140|산딸기|검붉고 알이 단단한 것|씻지 말고 바로 냉동|d복분자청,d복분자주스|쉽게 무르니 사 온 날 얼려요.|0
+blueberry|블루베리|fruit|000002220000|cluster:#4a5fa0||하얀 가루가 고르게 낀 것|씻지 말고 통에 담아 냉장, 남으면 냉동|d블루베리요거트,d블루베리잼|먹기 바로 전에 씻어요.|1
+jadu|자두|fruit|000001220000|roundf:#b8324a:crease|후무사|하얀 가루가 있고 단단한 것|상온에서 익힌 뒤 냉장|d자두,d자두청|끝이 뾰족한 쪽부터 달아요.|1
+boksunga|복숭아|fruit|000001221000|peach|백도,황도,천도복숭아|달콤한 향이 나고 붉은빛이 고른 것|상온에 두고, 먹기 한두 시간 전에만 냉장|d복숭아,d복숭아조림,s복숭아샐러드|차게 오래 두면 단맛이 덜해져요.|3
+podo|포도|fruit|000000022110|grape:#5a3a78|캠벨,거봉|알이 고르고 하얀 가루가 낀 것|송이째 종이에 싸서 냉장|d포도,d포도주스|송이 위쪽이 더 달아요. 아래쪽 알을 맛보고 골라요.|2
+shine|샤인머스캣|fruit|000000012210|grape:#a9c85a|청포도|노란빛이 살짝 도는 연두색|알알이 떼어 꼭지를 남기고 냉장|d샤인머스캣,s과일치즈샐러드|껍질째 먹으니 흐르는 물에 꼼꼼히 씻어요.|2
+melon|멜론|fruit|000000122100|melon|머스크멜론|그물 무늬가 촘촘하고 고른 것|상온에서 익힌 뒤 냉장|d멜론,d멜론빙수|꼭지 반대쪽이 말랑해지면 먹을 때예요.|0
+muhwagwa|무화과|fruit|000000022210|fig||끝이 살짝 벌어지고 붉은 것|냉장, 이틀 사흘 안에|d무화과,d무화과잼,s무화과샐러드|쉽게 물러서 많이 샀다면 잼으로 만들어요.|3
+sagwa|사과|fruit|110000001221|apple|홍로,부사,아오리|꼭지가 싱싱하고 단단한 것|하나씩 싸서 냉장, 다른 과일과 따로|d사과,d사과파이,s사과샐러드|옆에 둔 과일을 빨리 익게 해요. 따로 담아요.|3
+bae|배|fruit|100000002211|pear|신고배|껍질이 팽팽하고 묵직한 것|종이에 싸서 냉장|d배,d배숙,s배생채|갈아서 고기를 재우면 부드러워져요.|2
+dangam|단감|fruit|100000000221|persimmon|감,홍시,대봉감|꼭지가 과육에 붙어 있고 단단한 것|봉지에 밀봉해 냉장|d단감,s단감샐러드,s단감깍두기|물렁해지면 얼려서 아이스크림처럼 먹어요.|2
+daechu|대추|fruit|000000001210|daechu|생대추|붉은빛이 고르고 주름이 적은 것|생대추는 냉장, 말린 것은 냉동|d대추차,m약밥|초록빛이 남은 생대추는 아삭해서 과일처럼 먹어요.|0
+yuja|유자|fruit|000000000121|citrus:#f2c832:bumpy|유자청,유자차|껍질이 두껍고 향이 진한 것|청으로 담가 냉장|d유자차,d유자청|나오는 때가 한 달 남짓이라 11월에 청을 담가요.|2
+omija|오미자|fruit|000000012100|cluster:#c22f45|오미자청|알이 붉고 터지지 않은 것|바로 청으로 담그거나 냉동|d오미자차,d오미자화채|생오미자는 며칠 안에 물러요. 받은 날 담가요.|1
+pyogo|표고버섯|etc|001100002210|mushroom:#8a5a34|표고|갓이 도톰하고 덜 핀 것|물에 씻지 말고 종이에 싸서 냉장|m표고버섯전,s표고버섯볶음,k버섯전골|햇볕에 말리면 국물 맛이 진해져요.|1
+songi|송이버섯|etc|000000001200|mushroom:#c9a877|자연산송이|갓이 덜 피고 단단한 것|종이에 싸서 냉장, 사흘 안에|m송이구이,m송이밥|날씨에 따라 나오는 때와 값이 해마다 크게 달라요.|1
+bam|밤|etc|000000001210|chestnut|햇밤,군밤|윤기가 나고 묵직한 것|물에 담가 벌레를 뺀 뒤 냉장|d군밤,m밤밥,d밤조림|구울 때는 꼭 칼집을 내요. 그냥 구우면 터져요.|2
+ttangkong|땅콩|etc|000000001210|peanut|햇땅콩|알이 고르고 묵은내가 없는 것|껍질째 말리거나 밀봉해 냉동|d삶은땅콩,s땅콩조림|가을 햇땅콩은 삶아 먹어도 고소해요.|0
+pat|팥|etc|100000000122|beans:#a63a3a|팥죽,동지팥죽|붉은빛이 선명하고 윤기 나는 것|밀폐해서 서늘한 곳|k팥죽,k팥칼국수,m팥밥|첫 물은 따라 버리면 떫은맛이 줄어요.|2
+seoritae|서리태|etc|000000000121|beans:#2f2b33|검은콩|속이 초록빛이고 알이 고른 것|밀폐해서 서늘한 곳|s콩자반,m콩밥,d콩국|서리를 맞은 뒤 거둔다고 붙은 이름이에요.|0
+insam|수삼|etc|000000002210|insam|인삼|뿌리가 단단하고 상처가 없는 것|젖은 종이에 싸서 냉장|k삼계탕,s수삼무침,m인삼튀김|말리지 않은 생 인삼을 수삼이라고 해요.|0
+ssal|햅쌀|etc|000000001221|rice|쌀,신동진,햅쌀밥|찧은 날이 가까운 것|밀폐해서 냉장고나 서늘한 곳|m햅쌀밥,d가래떡|물기가 많으니 밥물을 평소보다 조금 줄여요.|1
+`;
+const CATS = [{ k: 'all', n: '전체' }, { k: 'sea', n: '수산물' }, { k: 'veg', n: '채소·나물' }, { k: 'fruit', n: '과일' }, { k: 'etc', n: '버섯·곡식' }];
+const ITEMS = RAW.trim().split('\n').map(l => {
+  const [id, n, c, s, art, al, pick, keep, eat, tip, w] = l.split('|');
+  return { id, n, c, s: s.split('').map(Number), art, al: al ? al.split(',') : [], pick, keep, tip, w: +w, eat: eat.split(',').map(x => ({ r: x[0], n: x.slice(1) })) };
+});
+const BY = {}; ITEMS.forEach(x => { BY[x.id] = x; });
+/* 잡는 것이 금지되는 때 — 수산자원관리법 시행령 별표 1. 고시로 정하는 것은 날짜를 적지 않는다. m 은 막대에 표시할 달 */
+const BAN = {
+  daegu: ['1월 16일 ~ 2월 15일', [1, 2]], dodari: ['12월 1일 ~ 1월 31일(문치가자미)', [12, 1]], jeoneo: ['5월 1일 ~ 7월 15일(강원·경북 제외)', [5, 6, 7]],
+  hongeo: ['6월 1일 ~ 7월 15일(참홍어)', [6, 7]], jogi: ['7월 1일 ~ 7월 31일(그물 종류에 따라 다름)', [7]], galchi: ['7월 1일 ~ 7월 31일(제주 남쪽 먼바다 등은 제외)', [7]],
+  godeungeo: ['4~6월 가운데 한 달(고시로 정함)', []], samchi: ['5월 1일 ~ 5월 31일', [5]], kkotge: ['6~9월 가운데 두 달까지(고시로 정함)', []],
+  daege: ['6월 1일 ~ 11월 30일(일부 바다는 다름)', [6, 7, 8, 9, 10, 11]], honge: ['7월 10일 ~ 8월 25일(강원 일부는 다름)', [7, 8]], daeha: ['5월 1일 ~ 6월 30일(대하)', [5, 6]],
+  saejogae: ['6월 16일 ~ 9월 30일(남해안·제주는 6월 1일부터)', [6, 7, 8, 9]], jeonbok: ['9월 1일 ~ 10월 31일(제주는 10~12월)', [9, 10]], kijogae: ['7월 1일 ~ 8월 31일', [7, 8]],
+  haesam: ['7월 1일 ~ 7월 31일', [7]], ojingeo: ['4월 1일 ~ 5월 31일(일부 어업은 4월만)', [4, 5]], nakji: ['6월 1일 ~ 6월 30일(시·도마다 다름)', [6]],
+  jukkumi: ['5월 11일 ~ 8월 31일', [5, 6, 7, 8]], muneo: ['5월 16일 ~ 6월 30일(시·도마다 다름)', [5, 6]], tot: ['10월 1일 ~ 1월 31일', [10, 11, 12, 1]]
+};
+
+/* 공식 선정 달 — gen_off.py 가 만든다(손으로 고치지 않는다) */
+const OFF = {"gul":[1,12],"kkomak":[2],"honghap":[1],"garibi":[11],"bajirak":[3,4,5],"kijogae":[4,5,6],"saejogae":[2],"pijogae":[1],"jeonbok":[2,5,6,7,8],"meongge":[3,4,5],"mideodeok":[3],"haesam":[11],"muneo":[7,8,9],"nakji":[4,10],"jukkumi":[3],"ojingeo":[8],"gabojingeo":[5,6],"hanchi":[7,8,9],"kkotge":[9,10],"daege":[2,3,12],"honge":[2],"daeha":[8,9,10],"bangeo":[1,12],"daegu":[11,12],"agwi":[2],"mulmegi":[2],"gwamegi":[1,12],"bogeo":[12],"dodari":[3,4],"gajami":[3,4,5,6],"sungeo":[3,4,12],"samchi":[2,10,11],"godeungeo":[10,11],"galchi":[8,9,10],"jeoneo":[9,10],"jogi":[9,11],"mineo":[7,8],"byeongeo":[5,6],"domi":[2,6,8],"ureok":[2,5,6,7,11],"gwangeo":[3,5,6,9],"myeolchi":[4,10],"songeo":[1,2],"jangeo":[1,7,8,10],"gaetjangeo":[7],"bungjangeo":[7,8],"imyeonsu":[3,4],"hongeo":[4,10],"dorumuk":[11],"cheongeo":[5],"jeongaengi":[6],"nongeo":[6,8],"seodae":[6],"seongge":[6,7],"mikkuraji":[8,9,10],"jaecheop":[6],"daseulgi":[7],"gim":[1,2],"maesaengi":[1],"miyeok":[2,12],"dasima":[5,6],"naengi":[3],"dallae":[2,3,4],"ssuk":[3],"bomdong":[2],"sigeumchi":[1,2,11],"minari":[3,4,5],"dureup":[4],"chwi":[3,4],"dolnamul":[3],"sseumbagwi":[4],"gomchwi":[5],"deodeok":[2,4,12],"juksun":[5],"yangpa":[4,5,6],"yangbaechu":[4,6,12],"oi":[5,6,7],"aehobak":[6],"yeolmu":[6,8],"gamja":[6,8],"gochu":[5],"gaji":[7,8],"tomato":[5],"paprika":[7],"oksusu":[7,8],"chamnamul":[8,9],"goguma":[9,12],"toran":[9],"danhobak":[10,11],"neulgeunhobak":[11],"mu":[2,3,10,11,12],"baechu":[1,11],"daepa":[2,3,10,12],"danggeun":[1,2,8,12],"ueong":[1],"yeongeun":[2,12],"saenggang":[10,11],"ttalgi":[1],"gyul":[11,12],"hallabong":[1,2,4],"cheonhyehyang":[2],"redhyang":[1],"chamoe":[4,5,7],"subak":[6,7],"maesil":[6],"salgu":[6],"bokbunja":[6],"blueberry":[8],"jadu":[7,8],"boksunga":[7,8],"podo":[8,9,11],"shine":[8,10],"melon":[9],"muhwagwa":[8,9],"sagwa":[9,10,11],"bae":[9,10],"dangam":[1,11],"daechu":[10],"yuja":[11],"omija":[9],"pyogo":[9],"ttangkong":[10],"pat":[12],"seoritae":[10],"insam":[9]};
+
+/* ════════════════════════════════════════════════════════════
+   재료 그림 — artSVG('fish:#3f6f94:#f4e7b8:band') 처럼 이름과 색을 넣으면 그려 준다(viewBox 0 0 100 100)
+   사진이나 이모지를 쓰지 않아 어느 기기에서나 같은 그림이 나온다
+   ════════════════════════════════════════════════════════════ */
+const mixC = (hex, to, k) => { if (hex.length === 4) hex = '#' + hex[1] + hex[1] + hex[2] + hex[2] + hex[3] + hex[3]; const f = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), a = f(hex), b = f(to); return '#' + a.map((v, i) => Math.round(v + (b[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
+const dk = (c, k) => mixC(c, '#2a1c14', k === undefined ? .42 : k), lt = (c, k) => mixC(c, '#ffffff', k === undefined ? .45 : k);
+const aP = (d, c, w, s) => '<path d="' + d + '" fill="' + c + '" stroke="' + (s || dk(c)) + '" stroke-width="' + (w === undefined ? 2 : w) + '" stroke-linejoin="round" stroke-linecap="round"/>';
+const aL = (d, c, w) => '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round"/>';
+const aE = (x, y, rx, ry, c, rot, w, s) => '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" fill="' + c + '" stroke="' + (s || dk(c)) + '" stroke-width="' + (w === undefined ? 2 : w) + '"' + (rot ? ' transform="rotate(' + rot + ' ' + x + ' ' + y + ')"' : '') + '/>';
+const aC = (x, y, r, c, w, s) => aE(x, y, r, r, c, 0, w, s);
+const aG = (t, s) => '<g transform="' + t + '">' + s + '</g>';
+const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+const eye = (x, y, r) => aC(x, y, r || 3.4, '#fff', 1.2, '#2a2a2a') + aC(x + .5, y, (r || 3.4) * .5, '#1c1c1c', 0);
+let artN = 0;  /* clipPath 이름이 한 화면에서 겹치지 않게 */
+const LEAF = '#5fae52', STEM = '#7a5a3a';
+const leaf = (x, y, l, w, rot, c) => aG('translate(' + x + ' ' + y + ') rotate(' + rot + ')', aP('M0 0 Q' + w + ' ' + (-l * .5) + ' 0 ' + (-l) + ' Q' + (-w) + ' ' + (-l * .5) + ' 0 0Z', c || LEAF, 1.6) + aL('M0 -2 L0 ' + (-l * .8), dk(c || LEAF, .25), 1.1));
+
+const ART = {
+  /* ── 물고기 ── */
+  fish(c, b, o) {
+    const id = ++artN;
+    let m = '';
+    if (o === 'band') m = aL('M24 49 Q46 43 76 49', '#e8c53c', 4.5);
+    if (o === 'spot') m = [[38, 40], [48, 37], [58, 39], [44, 47], [55, 47], [66, 43]].map(p => aC(p[0], p[1], 2.1, dk(c, .35), 0)).join('');
+    if (o === 'dots') m = [[40, 41], [48, 39], [56, 40], [64, 43]].map(p => aC(p[0], p[1], 1.6, o && c === '#d9705f' ? '#8fd0f0' : dk(c, .5), 0)).join('');
+    if (o === 'wave') m = aL('M36 35 q3 5 0 9 M45 32 q3 6 0 11 M54 32 q3 6 0 11 M63 35 q3 5 0 9', dk(c, .55), 2.2);
+    if (o === 'stripe') m = aL('M30 45 L74 46 M32 53 L74 52', dk(c, .4), 1.8);
+    return aP('M80 50 L95 34 Q90 50 95 66 Z', c) + aP('M42 32 Q52 18 66 33Z', c) + aP('M46 67 Q52 78 60 66Z', c) +
+      '<clipPath id="f' + id + '"><path d="M5 52 Q18 27 48 28 Q70 30 84 50 Q70 70 48 71 Q18 73 5 52Z"/></clipPath>' +
+      '<path d="M5 52 Q18 27 48 28 Q70 30 84 50 Q70 70 48 71 Q18 73 5 52Z" fill="' + c + '"/>' +
+      '<path clip-path="url(#f' + id + ')" d="M0 54 Q40 48 88 53 L88 80 L0 80Z" fill="' + b + '"/>' + m +
+      '<path d="M5 52 Q18 27 48 28 Q70 30 84 50 Q70 70 48 71 Q18 73 5 52Z" fill="none" stroke="' + dk(c) + '" stroke-width="2"/>' +
+      aL('M29 38 Q35 50 29 63', dk(c), 1.8) + aP('M38 55 Q48 54 51 62 Q42 64 38 55Z', lt(c, .3), 1.4) + eye(18, 46);
+  },
+  flat(c, o) {
+    return aP('M80 50 L95 38 L95 62 Z', c) + aP(o === 'long' ? 'M4 50 Q30 28 84 50 Q30 72 4 50Z' : 'M6 50 Q24 14 56 20 Q74 28 86 50 Q74 72 56 80 Q24 86 6 50Z', lt(c, .22), 1.8, dk(c)) +
+      aP(o === 'long' ? 'M7 50 Q32 34 78 50 Q32 66 7 50Z' : 'M11 50 Q27 26 54 29 Q69 35 78 50 Q69 65 54 71 Q27 74 11 50Z', c, 1.2) +
+      [[42, 42], [54, 56], [60, 42], [40, 58], [66, 52]].map((p, i) => aC(p[0], p[1], 2 + i % 2, i % 2 ? dk(c, .3) : lt(c, .35), 0)).join('') + eye(20, 43, 3.2) + eye(25, 50, 3.2);
+  },
+  angler(c) { c = c || '#6b5a48';
+    return aP('M66 46 Q84 44 95 34 Q91 52 95 68 Q82 60 66 60Z', c) + aP('M5 52 Q8 24 40 26 Q66 30 74 52 Q66 80 38 80 Q8 80 5 52Z', c) + aP('M8 54 Q30 46 50 58 Q36 72 14 66Z', '#7a3b36', 1.6) +
+      rep(6, i => aP('M' + (12 + i * 6) + ' ' + (53 - (i < 3 ? i * .6 : (5 - i) * .3)) + ' l3 6 l3 -6Z', '#fff', .6)) + aL('M34 27 Q32 12 20 13', dk(c), 2) + aC(19, 13, 3.4, '#f2d272', 1.2) + eye(26, 38) + eye(42, 38);
+  },
+  ray(c) { c = c || '#a5786a'; return aL('M58 62 Q82 74 95 90', dk(c), 4) + aP('M50 10 Q64 34 94 46 Q70 58 60 74 Q50 82 40 74 Q30 58 6 46 Q36 34 50 10Z', c) + aP('M50 26 Q58 44 72 48 Q56 56 50 68 Q44 56 28 48 Q42 44 50 26Z', lt(c, .2), 0) + eye(44, 32, 2.8) + eye(56, 32, 2.8); },
+  puffer() { const c = '#7c8a5a'; return aP('M76 50 L93 38 L93 62Z', c) + aP('M8 50 Q12 20 46 22 Q74 26 80 50 Q74 82 44 82 Q12 80 8 50Z', '#fbf6e4', 2, dk(c)) + aP('M8 50 Q12 20 46 22 Q74 26 80 50 Q44 40 8 50Z', c, 1.4) + [[36, 32], [48, 30], [58, 36], [44, 38]].map(p => aC(p[0], p[1], 2.6, dk(c, .5), 0)).join('') + rep(5, i => aL('M' + (28 + i * 9) + ' ' + (62 + (i % 2) * 7) + ' l0 3', '#b7a980', 1.8)) + eye(20, 44, 4) + aP('M6 54 q5 -3 6 2 q-3 4 -6 -2Z', '#e8a79a', 1.2); },
+  pomfret() { const c = '#b9c6d2'; return aP('M74 50 L95 26 Q86 50 95 74Z', c) + aP('M6 52 Q22 20 52 16 Q72 34 80 50 Q72 66 52 86 Q22 82 6 52Z', c) + aP('M50 17 Q64 26 72 40 Q56 30 40 26Z', '#8fa0b0', 1.2) + aP('M50 85 Q64 76 72 62 Q56 72 40 76Z', '#8fa0b0', 1.2) + aL('M34 34 Q40 52 34 68', dk(c), 1.6) + eye(21, 47); },
+  ribbon() { const c = '#d5dee6'; return aP('M4 36 Q14 24 30 30 Q52 40 66 28 Q82 18 92 34 Q80 32 72 44 Q56 62 34 52 Q20 46 4 42Z', c) + aL('M26 31 Q50 42 66 31 Q78 22 88 31', '#8fa3b3', 2.4) + aP('M10 74 Q20 62 36 68 Q56 76 70 66 Q84 58 94 70 Q82 70 74 78 Q58 92 38 86 Q24 82 10 80Z', c) + aL('M32 68 Q54 78 70 69 Q82 62 90 67', '#8fa3b3', 2.4) + eye(13, 36, 2.6) + eye(19, 75, 2.6); },
+  smallfish(c) { c = c || '#8fa9bc'; const f = (x, y, r) => aG('translate(' + x + ' ' + y + ') rotate(' + r + ')', aP('M56 12 L68 4 L68 20Z', c, 1.6) + aP('M0 12 Q18 0 40 4 Q52 7 58 12 Q52 17 40 20 Q18 24 0 12Z', c, 1.8) + aP('M4 14 Q28 13 54 13 Q46 19 34 20 Q14 21 4 14Z', '#f5f3e6', 0) + eye(9, 10, 2.4)); return f(18, 8, 8) + f(8, 36, -4) + f(20, 62, 5); },
+  eel(c, o) { const w = o === 's' ? 9 : 13, d = 'M12 30 Q40 12 62 28 Q88 46 66 60 Q46 70 34 60 Q22 72 40 80 Q62 88 90 74'; return aL(d, dk(c), w + 4) + aL(d, c, w) + aL('M20 32 Q42 22 60 34', lt(c, .35), 2.4) + (o === 's' ? aL('M8 34 L2 38 M9 38 L4 44', dk(c), 1.6) : '') + aC(13, 30, w * .56, c, 0) + eye(12, 28, 2.6); },
+  gwamegi() { const c = '#9a4a34', f = x => aP('M' + x + ' 20 Q' + (x + 14) + ' 24 ' + (x + 12) + ' 54 Q' + (x + 10) + ' 80 ' + (x + 6) + ' 92 Q' + (x - 4) + ' 60 ' + x + ' 20Z', c) + aP('M' + (x + 2) + ' 26 Q' + (x + 6) + ' 50 ' + (x + 5) + ' 82', 'none', 2.4, '#d98a63'); return aL('M6 14 L94 14', '#b08a55', 5) + f(14) + f(36) + f(58) + f(78) + rep(4, i => aL('M' + (15 + i * 21.5) + ' 12 l0 10', '#e8d6a8', 2.4)); },
+  /* ── 조개 ── */
+  cockle(c) { c = c || '#b9a48a'; const s = (x, y, k) => aG('translate(' + x + ' ' + y + ') scale(' + k + ')', aP('M4 26 Q8 2 32 2 Q56 2 60 26 Q58 48 32 50 Q6 48 4 26Z', c) + rep(7, i => aL('M32 3 Q' + (6 + i * 8.6) + ' 18 ' + (10 + i * 7.3) + ' 44', dk(c, .38), 2))); return s(28, 8, 1) + s(4, 40, 1) + s(46, 50, .86); },
+  clam(c) { const s = (x, y, k, r) => aG('translate(' + x + ' ' + y + ') scale(' + k + ') rotate(' + r + ' 32 26)', aP('M2 30 Q12 4 36 6 Q60 10 62 32 Q50 50 28 50 Q6 48 2 30Z', c) + aL('M8 32 Q20 14 38 14 M12 38 Q26 22 46 20 M20 43 Q34 32 54 30', dk(c, .35), 2) + aL('M22 12 l5 12 M36 9 l4 9', '#7a634a', 2)); return s(26, 6, 1, 0) + s(2, 38, 1, -6) + s(42, 50, .86, 8); },
+  penshell() { const c = '#6b6a4c'; return aP('M50 6 Q86 22 90 62 Q74 94 50 94 Q26 94 10 62 Q14 22 50 6Z', c) + rep(5, i => aL('M50 10 Q' + (18 + i * 16) + ' 46 ' + (22 + i * 14) + ' 86', dk(c, .3), 1.8)) + aC(50, 64, 16, '#fdf3dd', 2, '#c9b58c') + aC(50, 64, 9, '#fff', 0); },
+  mussel() { const c = '#3a3f55', s = (x, y, r, k) => aG('translate(' + x + ' ' + y + ') rotate(' + r + ') scale(' + k + ')', aP('M2 2 Q34 2 46 32 Q48 58 28 58 Q6 46 2 2Z', c) + aL('M8 10 Q28 18 36 48', '#8890b5', 2.6)); return aP('M50 20 Q82 22 92 54 Q88 78 70 76 Q52 60 50 20Z', c) + aP('M56 30 Q78 34 84 56 Q80 68 70 66 Q60 54 56 30Z', '#f09a4a', 1.8) + s(6, 6, 0, 1) + s(20, 40, -8, .92); },
+  scallop() { const c = '#e08a6a'; return aP('M36 82 L64 82 L70 94 L30 94Z', c) + aP('M50 86 Q12 78 8 44 Q12 32 20 30 Q24 16 36 18 Q42 8 50 8 Q58 8 64 18 Q76 16 80 30 Q88 32 92 44 Q88 78 50 86Z', c) + rep(5, i => aL('M50 84 Q' + (30 + i * 10) + ' 54 ' + (20 + i * 15) + ' ' + [36, 22, 14, 22, 36][i], lt(c, .5), 3)); },
+  oyster() { return aP('M10 54 Q4 28 30 14 Q62 2 84 24 Q98 46 86 70 Q66 96 36 90 Q16 82 10 54Z', '#8c8a86') + aP('M18 52 Q16 32 36 22 Q62 14 78 32 Q88 48 78 64 Q62 84 38 80 Q22 74 18 52Z', '#efece4', 1.4) + aP('M28 52 Q28 34 48 32 Q68 34 70 50 Q68 68 48 70 Q30 68 28 52Z', '#d9cfae', 1.6) + aL('M34 60 Q48 72 64 58', '#4a4640', 3.4) + aC(44, 46, 5, '#f4eed8', 0); },
+  abalone() { return aP('M8 54 Q10 24 44 16 Q82 14 92 44 Q94 74 62 86 Q20 90 8 54Z', '#6f6a5a') + aP('M18 54 Q20 32 46 26 Q76 26 82 46 Q82 68 58 76 Q26 78 18 54Z', '#e9c98f', 1.6) + aP('M32 52 Q36 40 52 38 Q68 40 70 50 Q66 62 50 64 Q36 62 32 52Z', '#d8a868', 1.4) + rep(4, i => aC(30 + i * 13, 20 - (i === 1 || i === 2 ? 2 : 0) + (i === 3 ? 1 : 0), 2, '#2f2c26', 0)); },
+  snail() { const c = '#4b4636', s = (x, y, r) => aG('translate(' + x + ' ' + y + ') rotate(' + r + ')', aP('M2 20 Q2 4 18 2 L56 16 L20 38 Q4 36 2 20Z', c) + aL('M22 4 Q30 18 24 36 M34 9 Q39 18 35 28 M45 13 Q48 17 46 22', lt(c, .35), 2)); return s(12, 4, 6) + s(34, 34, -6) + s(6, 56, 8); },
+  /* ── 다리 많은 것 ── */
+  squid(c) { return aP('M50 6 L76 30 L66 34 L66 58 Q50 66 34 58 L34 34 L24 30Z', c) + rep(5, i => aL('M' + (38 + i * 6) + ' 72 Q' + (32 + i * 9) + ' 84 ' + (28 + i * 11) + ' 94', dk(c), 5.4) + aL('M' + (38 + i * 6) + ' 72 Q' + (32 + i * 9) + ' 84 ' + (28 + i * 11) + ' 94', c, 2.8)) + aP('M36 58 Q50 66 64 58 L64 72 Q50 80 36 72Z', c) + eye(42, 67, 3) + eye(58, 67, 3); },
+  cuttle() { const c = '#b9998a'; return rep(5, i => aL('M' + (36 + i * 7) + ' 72 Q' + (32 + i * 9) + ' 82 ' + (30 + i * 10) + ' 92', dk(c), 6) + aL('M' + (36 + i * 7) + ' 72 Q' + (32 + i * 9) + ' 82 ' + (30 + i * 10) + ' 92', c, 3.2)) + aP('M50 4 Q84 16 80 50 Q74 66 50 66 Q26 66 20 50 Q16 16 50 4Z', lt(c, .35), 1.8, dk(c)) + aP('M50 10 Q74 22 70 48 Q64 58 50 58 Q36 58 30 48 Q26 22 50 10Z', c, 1.2) + aL('M36 26 Q50 32 64 26 M33 36 Q50 43 67 36 M35 47 Q50 53 65 47', dk(c, .35), 2.2) + aP('M34 60 Q50 68 66 60 L64 74 Q50 82 36 74Z', c) + eye(41, 69, 3) + eye(59, 69, 3); },
+  octo(c) { const g = ['M34 56 Q10 60 8 80 Q14 88 20 80', 'M40 60 Q24 72 26 90 Q34 94 36 86', 'M47 62 Q42 78 46 92', 'M66 56 Q90 60 92 80 Q86 88 80 80', 'M60 60 Q76 72 74 90 Q66 94 64 86', 'M53 62 Q58 78 54 92']; return g.map(d => aL(d, dk(c), 9.5) + aL(d, c, 6)).join('') + aP('M50 6 Q78 8 74 38 Q74 62 50 66 Q26 62 26 38 Q22 8 50 6Z', c) + aE(40, 22, 7, 4, lt(c, .4), -30, 0) + eye(41, 46, 3.6) + eye(59, 46, 3.6); },
+  crab(c) { const o = '#e0733c', l = s => aL('M' + (50 + s * 26) + ' 56 L' + (50 + s * 42) + ' 62 L' + (50 + s * 46) + ' 76 M' + (50 + s * 24) + ' 62 L' + (50 + s * 36) + ' 72 L' + (50 + s * 38) + ' 88', dk(o), 5.6) + aL('M' + (50 + s * 26) + ' 56 L' + (50 + s * 42) + ' 62 L' + (50 + s * 46) + ' 76 M' + (50 + s * 24) + ' 62 L' + (50 + s * 36) + ' 72 L' + (50 + s * 38) + ' 88', o, 2.8) + aL('M' + (50 + s * 24) + ' 44 L' + (50 + s * 38) + ' 32', dk(c), 7) + aG('translate(' + (50 + s * 38) + ' 26) scale(' + s + ' 1)', aP('M-6 8 Q-10 -10 4 -18 Q2 -6 6 -6 Q10 -12 8 -18 Q18 -6 8 6 Q2 12 -6 8Z', c)); return l(-1) + l(1) + aP('M50 32 Q72 32 90 48 Q78 72 50 74 Q22 72 10 48 Q28 32 50 32Z', c) + aP('M50 36 Q66 36 78 47', 'none', 2.4, lt(c, .5)) + [[36, 56], [50, 60], [64, 56]].map(p => aC(p[0], p[1], 2.4, lt(c, .6), 0)).join('') + eye(42, 34, 3) + eye(58, 34, 3); },
+  crab2(c) { const l = s => rep(4, i => { const d = 'M' + (50 + s * 16) + ' ' + (48 + i * 5) + ' L' + (50 + s * (36 + (i % 3) * 3)) + ' ' + (26 + i * 13) + ' L' + (50 + s * 45) + ' ' + (44 + i * 15); return aL(d, dk(c), 6) + aL(d, c, 3.4); }) + aL('M' + (50 + s * 12) + ' 38 L' + (50 + s * 24) + ' 16', dk(c), 6) + aL('M' + (50 + s * 12) + ' 38 L' + (50 + s * 24) + ' 16', c, 3.4) + aP('M' + (50 + s * 24) + ' 18 l' + (s * -4) + ' -11 l' + (s * 5) + ' 4 l' + (s * 5) + ' -5 l' + (s * 1) + ' 10Z', c, 1.6); return l(-1) + l(1) + aP('M50 32 Q74 34 74 56 Q70 74 50 74 Q30 74 26 56 Q26 34 50 32Z', c) + aP('M36 52 Q50 44 64 52', 'none', 2.2, lt(c, .5)) + [[42, 62], [58, 62], [50, 57]].map(p => aC(p[0], p[1], 2, lt(c, .6), 0)).join('') + eye(43, 36, 2.8) + eye(57, 36, 2.8); },
+  shrimp() { const c = '#f0a184'; return aL('M18 34 Q4 20 16 6 M20 32 Q14 14 34 6', dk(c), 1.8) + aP('M70 84 L92 80 L84 92 L74 96 L64 92Z', c) + aP('M12 40 Q24 18 50 20 Q84 26 86 58 Q84 78 72 88 L62 82 Q70 68 62 56 Q54 46 38 50 Q20 54 12 40Z', c) + aL('M48 21 Q44 36 46 49 M62 26 Q54 38 56 50 M74 36 Q64 46 64 58 M81 50 Q70 56 67 67 M83 66 Q74 68 69 77', dk(c, .35), 2) + aL('M38 51 l-3 12 M46 50 l0 13 M54 52 l4 12', dk(c), 2.6) + eye(24, 35, 3); },
+  /* ── 그 밖의 바다 것 ── */
+  meongge() { const c = '#e2603a'; return aP('M30 90 Q14 74 18 48 Q22 24 38 20 L40 8 L50 14 Q60 6 62 18 Q82 28 82 54 Q84 78 68 90Z', c) + [[34, 38], [52, 32], [68, 42], [28, 56], [46, 52], [62, 58], [74, 64], [36, 72], [54, 74]].map(p => aP('M' + (p[0] - 5) + ' ' + (p[1] + 3) + ' l5 -10 l5 10Z', '#f3935d', 1.6)).join('') + aC(44, 13, 2.4, '#7a2c1a', 0) + aC(57, 14, 2.4, '#7a2c1a', 0); },
+  mideodeok() { const c = '#c08a4c', s = (x, y, r) => aG('translate(' + x + ' ' + y + ') rotate(' + r + ')', aP('M4 14 Q8 0 24 2 Q44 6 60 14 Q42 24 22 26 Q6 26 4 14Z', c) + aL('M14 8 Q18 14 14 20 M26 6 Q31 14 26 22 M38 9 Q41 14 38 19', dk(c, .35), 2)); return s(16, 8, 8) + s(30, 36, -10) + s(12, 60, 6); },
+  haesam() { const c = '#4f5a48'; return aP('M8 58 Q6 36 30 34 Q56 40 74 28 Q92 26 94 46 Q90 66 66 70 Q38 82 18 76 Q8 70 8 58Z', c) + [[22, 44], [36, 46], [50, 46], [64, 40], [78, 36], [28, 58], [44, 60], [58, 56], [72, 52], [84, 48]].map(p => aP('M' + (p[0] - 4) + ' ' + (p[1] + 3) + ' l4 -9 l4 9Z', lt(c, .25), 1.4)).join(''); },
+  urchin() { return rep(24, i => { const a = i * 15 * Math.PI / 180; return aL('M' + (50 + 24 * Math.cos(a)).toFixed(1) + ' ' + (50 + 24 * Math.sin(a)).toFixed(1) + ' L' + (50 + (i % 2 ? 40 : 46) * Math.cos(a)).toFixed(1) + ' ' + (50 + (i % 2 ? 40 : 46) * Math.sin(a)).toFixed(1), '#3a3348', 3.4); }) + aC(50, 50, 28, '#4a4060') + aC(50, 50, 21, '#f7e6c4', 1.4) + rep(5, i => aG('rotate(' + i * 72 + ' 50 50)', aE(50, 38, 5, 8, '#f0a02c', 0, 1.4))); },
+  /* ── 바다풀 ── */
+  gim() { return aP('M20 30 L78 12 L92 62 L36 84Z', '#2f3d36') + aP('M10 24 L70 14 L80 66 L18 78Z', '#223029') + aL('M20 34 L66 26 M22 46 L70 38 M24 58 L72 50', '#52695c', 1.8); },
+  maesaengi() { const c = '#2f5d45'; return aP('M10 66 Q8 32 50 26 Q92 32 90 66 Q80 86 50 86 Q20 86 10 66Z', c) + rep(8, i => aL('M' + (14 + i * 9) + ' ' + (58 + (i % 2) * 8) + ' q8 -22 16 0 t16 0', i % 2 ? '#6fa586' : '#1f4232', 2)); },
+  miyeok() { const c = '#3f6b46'; return aP('M46 94 Q44 60 46 8 Q52 4 56 8 Q56 60 54 94Z', '#6f8a4a') + [[18, 1], [34, -1], [50, 1], [66, -1]].map((p, i) => aP('M47 ' + (p[0] - 6) + ' Q30 ' + (p[0] - 10) + ' 8 ' + (p[0] + 2) + ' Q18 ' + (p[0] + 6) + ' 14 ' + (p[0] + 14) + ' Q32 ' + (p[0] + 8) + ' 47 ' + (p[0] + 10) + 'Z', c, 1.6) + aP('M55 ' + (p[0] - 4) + ' Q72 ' + (p[0] - 8) + ' 92 ' + (p[0] + 4) + ' Q82 ' + (p[0] + 8) + ' 86 ' + (p[0] + 16) + ' Q70 ' + (p[0] + 10) + ' 55 ' + (p[0] + 12) + 'Z', c, 1.6)).join(''); },
+  dasima() { const c = '#4c5a34', s = (x, k) => aP('M' + x + ' 8 Q' + (x + 12) + ' 2 ' + (x + 20) + ' 10 Q' + (x + 14) + ' 26 ' + (x + 24) + ' 44 Q' + (x + 16) + ' 66 ' + (x + 22) + ' 92 Q' + (x + 8) + ' 96 ' + (x - 2) + ' 90 Q' + (x + 6) + ' 64 ' + (x - 4) + ' 44 Q' + (x + 4) + ' 26 ' + x + ' 8Z', k) + aL('M' + (x + 10) + ' 12 Q' + (x + 5) + ' 30 ' + (x + 10) + ' 46 Q' + (x + 6) + ' 68 ' + (x + 10) + ' 88', dk(k, .3), 2); return s(12, c) + s(40, '#5c6b3c') + s(66, c); },
+  tot() { const c = '#54633a'; return [[30, 90, 24, 10], [50, 92, 50, 6], [70, 90, 78, 12]].map(a => aL('M' + a[0] + ' ' + a[1] + ' Q' + a[0] + ' 50 ' + a[2] + ' ' + a[3], dk(c), 3.4) + rep(8, i => { const t = i / 8, x = a[0] + (a[2] - a[0]) * t * t, y = a[1] - 8 - (a[1] - a[3] - 10) * t; return aE((x - 7).toFixed(1), y.toFixed(1), 7, 3, c, 28, 1.4) + aE((x + 7).toFixed(1), (y - 3).toFixed(1), 7, 3, c, -28, 1.4); })).join(''); },
+  /* ── 나물 ── */
+  herb(c, o) {
+    let s = '';
+    if (o === 'root') { s = aL('M50 62 Q48 78 54 94 M50 66 Q42 80 36 88 M50 68 Q60 80 64 86', '#c9b48a', 4) + aL('M50 62 Q48 78 54 94', '#efe2c0', 2); return s + [-74, -48, -22, 0, 24, 50, 76].map((r, i) => leaf(50, 64, 46 + (i % 2) * 8, 13, r, i % 2 ? c : lt(c, .15))).join(''); }
+    if (o === 'tall') return [[38, -14], [50, 2], [62, 16]].map((a, i) => aG('translate(' + a[0] + ' 94) rotate(' + a[1] + ')', aL('M0 0 L0 -56', dk(c, .2), 4.6) + aL('M0 0 L0 -56', lt(c, .45), 2.2) + leaf(0, -34, 24, 9, -58, c) + leaf(0, -38, 24, 9, 58, c) + leaf(0, -52, 26, 10, -34, c) + leaf(0, -52, 26, 10, 34, c) + leaf(0, -54, 30, 11, 0, lt(c, .12)))).join('') + aP('M36 78 Q50 84 64 78 L64 86 Q50 92 36 86Z', '#e2c27a', 1.6);
+    if (o === 'wide') return [[34, -26], [66, 26], [50, 0]].map((a, i) => aL('M50 94 Q50 78 ' + a[0] + ' 62', dk(c, .1), 3.4) + aG('translate(' + a[0] + ' 66) rotate(' + a[1] + ')', aP('M0 2 Q-26 6 -24 -18 Q-20 -40 0 -54 Q20 -40 24 -18 Q26 6 0 2Z', i === 2 ? lt(c, .14) : c, 1.8) + aL('M0 0 L0 -44 M0 -14 L-14 -24 M0 -14 L14 -24 M0 -28 L-10 -37 M0 -28 L10 -37', dk(c, .28), 1.4))).join('');
+    if (o === 'soft') return aL('M50 94 L50 40', dk(c, .1), 4) + [[86, -62], [86, 62], [68, -56], [68, 56], [52, -40], [52, 40], [46, 0]].map((a, i) => aG('translate(50 ' + a[0] + ') rotate(' + a[1] + ')', aP('M0 0 Q-6 -10 -14 -14 Q-8 -18 -10 -26 Q-3 -24 0 -38 Q3 -24 10 -26 Q8 -18 14 -14 Q6 -10 0 0Z', i % 2 ? c : lt(c, .18), 1.6))).join('');
+    return aP('M42 78 L58 78 L54 94 L46 94Z', '#e08a9a', 1.8) + [-58, 58, -30, 30, 0].map((r, i) => aG('translate(50 82) rotate(' + r + ')', aL('M0 0 L0 -34', lt(c, .3), 5) + aP('M0 -26 Q-18 -28 -15 -46 Q-10 -66 0 -72 Q10 -66 15 -46 Q18 -28 0 -26Z', i > 2 ? lt(c, .12) : c, 1.8) + aL('M0 -30 L0 -60', dk(c, .25), 1.4))).join('');
+  },
+  dallae() { const g = '#5c9c4c'; return [[34, -10, 10], [50, 6, 0], [66, 18, -8]].map(a => aL('M' + a[0] + ' 76 Q' + (a[0] + a[1]) + ' 40 ' + (a[0] + a[1] * 2.2) + ' 8', dk(g, .2), 4.4) + aL('M' + a[0] + ' 76 Q' + (a[0] - a[1] * .7) + ' 46 ' + (a[0] - a[1] * 1.4) + ' 20', g, 3.4) + aL('M' + (a[0] - 3) + ' 88 l-3 8 M' + a[0] + ' 88 l0 9 M' + (a[0] + 3) + ' 88 l3 8', '#cbb893', 1.8) + aC(a[0], 80, 8.5, '#fdf8ea', 2, '#bfae86')).join(''); },
+  dolnamul() { const c = '#86b84e'; return [[28, 20], [50, 8], [72, 20]].map(a => aL('M50 94 Q' + a[0] + ' 70 ' + a[0] + ' ' + (a[1] + 6), '#a9b86a', 3.6) + rep(5, i => { const y = 84 - i * (78 - a[1]) / 5, x = 50 + (a[0] - 50) * Math.min(1, (94 - y) / 46); return aE((x - 7).toFixed(1), y.toFixed(1), 8, 4.2, c, 30, 1.5) + aE((x + 7).toFixed(1), y.toFixed(1), 8, 4.2, c, -30, 1.5); }) + aE(a[0], a[1], 4.6, 8, lt(c, .2), 0, 1.5)).join(''); },
+  dureup() { const c = '#6ba04a'; return aP('M42 56 L58 56 L62 94 L38 94Z', '#a9a06a') + aL('M44 66 l-6 -3 M56 72 l6 -3 M43 80 l-6 -3 M58 86 l6 -3', '#7a6a42', 2) + [-46, 46, -20, 20, 0].map((r, i) => leaf(50, 62, 50 + (i === 4 ? 6 : 0), 14, r, i % 2 ? c : lt(c, .18))).join('') + aP('M38 58 Q50 48 62 58 L58 68 Q50 62 42 68Z', '#9a6a5a', 1.6); },
+  gomchwi() { const c = '#4f9a52'; return aL('M50 58 Q48 80 56 96', '#9a6a7a', 4.4) + aP('M50 62 Q42 74 24 72 Q4 60 10 34 Q22 8 50 8 Q78 8 90 34 Q96 60 76 72 Q58 74 50 62Z', c) + aL('M50 60 L50 16 M50 56 L24 28 M50 56 L76 28 M50 58 L20 52 M50 58 L80 52', lt(c, .4), 2); },
+  juksun() { return [[30, .8], [66, .72], [48, 1]].map(a => aG('translate(' + a[0] + ' 94) scale(' + a[1] + ')', aP('M-20 0 Q-20 -46 0 -86 Q20 -46 20 0Z', '#b98f5c') + aP('M-20 0 Q-6 -30 -4 -62 Q-20 -40 -20 0Z', '#8a6440', 1.4) + aP('M20 0 Q2 -20 0 -44 Q18 -30 20 0Z', '#d2ae7c', 1.4) + aP('M0 -86 l-6 14 l12 0Z', '#7fa050', 1.4))).join(''); },
+  /* ── 채소 ── */
+  bomdong() { const c = '#6fae48'; return rep(9, i => aG('rotate(' + (i * 40) + ' 50 52)', aP('M50 52 Q30 34 36 14 Q50 2 64 14 Q70 34 50 52Z', i % 2 ? c : lt(c, .18), 1.8) + aL('M50 48 L50 18', '#f4f3dc', 3.4))) + rep(6, i => aG('rotate(' + (i * 60 + 20) + ' 50 52)', aP('M50 52 Q40 42 43 32 Q50 26 57 32 Q60 42 50 52Z', '#f1d96a', 1.4))); },
+  cabbage() { const c = '#a5cf7f'; return aC(50, 52, 40, c) + aP('M12 44 Q30 20 60 14 Q40 34 36 88 Q12 74 12 44Z', lt(c, .25), 1.8) + aP('M88 44 Q74 24 54 18 Q66 44 60 90 Q88 78 88 44Z', lt(c, .1), 1.8) + aL('M22 48 Q32 54 36 72 M78 46 Q68 54 64 74 M50 24 Q50 50 48 86', '#f3f7dc', 3); },
+  napa() { const c = '#79b04a'; return aP('M50 4 Q74 2 80 22 Q94 36 84 58 Q86 86 50 95 Q14 86 16 58 Q6 36 20 22 Q26 2 50 4Z', c) + aP('M50 16 Q66 16 68 34 Q78 54 68 82 Q58 92 50 92 Q42 92 32 82 Q22 54 32 34 Q34 16 50 16Z', '#f3e58c', 1.6) + aP('M42 92 Q36 60 44 34 Q50 28 56 34 Q64 60 58 92Z', '#fdfbec', 1.6) + aL('M27 40 Q24 60 32 80 M73 40 Q76 60 68 80', '#fffbe0', 2.6); },
+  yeolmu() { const c = '#5fa24a'; return aP('M44 66 Q50 98 54 96 Q58 90 58 66Z', '#fbf8ea', 1.8, '#c4b98e') + [-40, 40, -18, 18, 0].map((r, i) => aG('translate(51 72) rotate(' + r + ')', aL('M0 0 L0 -40', '#d6e6a8', 5.4) + aL('M0 0 L0 -40', '#eef5cf', 2.4) + aP('M0 -22 Q-12 -26 -10 -36 Q-16 -44 -10 -52 Q-10 -66 0 -68 Q10 -66 10 -52 Q16 -44 10 -36 Q12 -26 0 -22Z', i % 2 ? c : lt(c, .15), 1.7))).join(''); },
+  root(c, o) {
+    if (o === 'long') return [[-34, 26, 1], [-34, 48, .96], [-34, 70, 1]].map((a, i) => aG('rotate(-24 50 50)', aP('M2 ' + (a[1] - 5) + ' Q50 ' + (a[1] - 9) + ' 98 ' + (a[1] - 3) + ' L98 ' + (a[1] + 3) + ' Q50 ' + (a[1] + 9) + ' 2 ' + (a[1] + 5) + 'Z', i === 1 ? lt(c, .16) : c, 1.8) + aL('M20 ' + a[1] + ' l6 0 M44 ' + (a[1] - 2) + ' l7 0 M68 ' + (a[1] + 2) + ' l6 0', dk(c, .35), 1.6) + aE(3, a[1], 2.6, 5, '#f3ead6', 0, 1.4))).join('');
+    const s = (x, r, k) => aG('translate(' + x + ' 8) rotate(' + r + ') scale(' + k + ')', aP('M-9 4 Q0 -4 9 4 Q15 34 8 58 Q4 76 1 88 Q-5 74 -8 58 Q-15 34 -9 4Z', c) + aL('M-10 16 Q0 20 10 16 M-11 28 Q0 33 11 28 M-10 42 Q0 46 9 42 M-7 56 Q0 59 7 56', dk(c, .3), 1.6) + aL('M-6 62 l-9 8 M6 66 l8 9', dk(c, .2), 1.8)); return s(32, 6, 1) + s(66, -10, .94);
+  },
+  garlic() { const g = (x, y, k) => aG('translate(' + x + ' ' + y + ') scale(' + k + ')', aP('M-4 -34 Q0 -40 5 -34 Q4 -22 12 -16 Q36 -2 30 22 Q18 36 0 34 Q-18 36 -30 22 Q-36 -2 -12 -16 Q-5 -22 -4 -34Z', '#fbf5ec', 2, '#b9a493') + aL('M-2 -20 Q-20 0 -14 32 M2 -20 Q20 0 14 32 M0 -18 L0 33', '#d9bfc6', 2)); return g(36, 44, 1) + g(68, 62, .84); },
+  onion() { const c = '#d99a4e'; return aP('M46 14 Q50 4 54 14 Q56 24 64 28 Q92 40 90 62 Q84 88 50 90 Q16 88 10 62 Q8 40 36 28 Q44 24 46 14Z', c) + aL('M48 24 Q22 46 34 86 M52 24 Q78 46 66 86 M50 24 L50 88', dk(c, .28), 2) + aL('M42 90 l-3 6 M50 91 l0 6 M58 90 l3 6', '#b9975e', 2) + aE(30, 50, 4, 10, lt(c, .5), 20, 0); },
+  cuke() { const c = '#5a9a45', s = (y, r) => aG('rotate(' + r + ' 50 ' + y + ')', aP('M6 ' + y + ' Q8 ' + (y - 11) + ' 26 ' + (y - 11) + ' L78 ' + (y - 11) + ' Q95 ' + (y - 9) + ' 95 ' + y + ' Q95 ' + (y + 9) + ' 78 ' + (y + 11) + ' L26 ' + (y + 11) + ' Q8 ' + (y + 11) + ' 6 ' + y + 'Z', c) + rep(7, i => aC(18 + i * 11, y - 4 + (i % 2) * 8, 1.8, '#cfe3a0', 0)) + aL('M20 ' + (y - 1) + ' L82 ' + (y - 1), lt(c, .25), 1.4)); return s(34, -24) + s(64, -24); },
+  zucchini() { const c = '#9bc75a'; return aG('rotate(-34 50 50)', aP('M4 50 Q4 34 26 36 Q60 40 82 38 Q98 40 97 50 Q98 62 82 62 Q60 62 26 66 Q4 66 4 50Z', c) + aL('M14 44 Q50 48 88 45 M14 54 Q50 54 90 53', '#5d9440', 2) + aP('M95 44 l10 -2 l0 15 l-10 -1Z', '#7fa04a', 1.6)) + aG('translate(66 74)', aC(0, 0, 17, '#eef5cd', 3, '#8ab84e') + rep(6, i => aG('rotate(' + i * 60 + ')', aE(0, -8, 1.8, 3.6, '#fffdf0', 0, 1, '#c9cf92')))); },
+  potato() { const c = '#d6b377', s = (x, y, rx, ry, r) => aE(x, y, rx, ry, c, r) + aL('M' + (x - 8) + ' ' + (y - 4) + ' q3 2 5 0 M' + (x + 4) + ' ' + (y + 5) + ' q3 2 5 0 M' + (x + 7) + ' ' + (y - 8) + ' q2 2 4 0', dk(c, .38), 1.9); return s(62, 32, 28, 21, -14) + s(34, 60, 29, 22, 12) + s(74, 70, 21, 17, -8); },
+  chili() { const g = '#4f9a3f'; return aP('M34 22 Q56 26 46 58 Q40 80 16 92 Q26 68 24 46 Q22 26 34 22Z', g) + aL('M34 22 Q36 12 30 6', '#6f9a45', 4) + aP('M70 24 Q92 32 80 62 Q72 82 50 92 Q60 70 60 48 Q58 28 70 24Z', '#5fae4a') + aL('M70 24 Q74 14 70 7', '#6f9a45', 4) + aL('M32 32 Q38 46 32 64 M68 34 Q74 48 67 66', '#b7dd9a', 2.6); },
+  eggplant() { const c = '#5b3f86'; return aP('M66 26 Q86 40 70 66 Q50 94 22 90 Q4 82 14 62 Q32 50 42 32 Q52 18 66 26Z', c) + aP('M50 28 Q56 14 70 16 Q84 22 80 38 Q74 32 70 40 Q64 30 58 36 Q56 28 50 28Z', '#6f9a4a', 1.8) + aL('M72 18 Q78 10 86 8', '#6f9a4a', 5) + aL('M56 40 Q44 60 26 72', '#a68fd0', 3.4); },
+  tomato() { const c = '#e0452f'; return aP('M50 24 Q80 14 90 44 Q94 82 50 90 Q6 82 10 44 Q20 14 50 24Z', c) + rep(5, i => aG('rotate(' + (i * 72) + ' 50 26)', aP('M50 26 Q45 16 50 6 Q55 16 50 26Z', '#4f9a4a', 1.4))) + aL('M50 26 Q50 14 56 8', '#4f7a3a', 3) + aE(28, 46, 5, 10, '#ffb2a0', 24, 0); },
+  paprika() { const p = (x, y, k, c) => aG('translate(' + x + ' ' + y + ') scale(' + k + ')', aP('M0 -20 Q14 -32 26 -20 Q38 -6 28 18 Q24 38 12 34 Q0 40 -12 34 Q-24 38 -28 18 Q-38 -6 -26 -20 Q-14 -32 0 -20Z', c) + aL('M-10 -20 Q-16 6 -10 30 M10 -20 Q16 6 10 30', dk(c, .25), 2) + aL('M0 -20 Q0 -32 6 -36', '#5a8a3f', 6)); return p(34, 46, 1, '#e0412f') + p(70, 60, .84, '#f2b52c'); },
+  corn() { return aP('M50 6 Q70 16 68 50 Q66 82 50 92 Q34 82 32 50 Q30 16 50 6Z', '#f7d148') + rep(8, r => rep(4, i => aC(39 + i * 7.4, 18 + r * 8.6, 3.3, r % 2 ? '#fbe07a' : '#f3c22e', .8, '#c9921c'))) + aP('M50 94 Q18 84 14 34 Q34 48 42 74 Z', '#6fae48') + aP('M50 94 Q82 84 86 34 Q66 48 58 74 Z', '#5d9c3e') + aL('M46 8 Q40 0 34 2 M50 6 Q50 0 52 -1 M54 8 Q62 0 66 3', '#a8683a', 2); },
+  sweetpotato() { const c = '#9c4a5c'; return aG('rotate(-18 50 40)', aP('M4 38 Q24 14 56 20 Q84 24 96 38 Q82 54 54 58 Q22 60 4 38Z', c) + aL('M24 34 l9 0 M48 28 l10 1 M62 44 l9 0 M36 48 l8 0', dk(c, .35), 2)) + aG('translate(58 74) rotate(-14)', aE(0, 0, 30, 15, c) + aE(0, -1, 25, 11, '#f7c35a', 0, 1.4) + aE(-6, -3, 9, 3.4, '#fde39c', 0, 0)); },
+  toran() { const c = '#9a7a5a', s = (x, y, k) => aG('translate(' + x + ' ' + y + ') scale(' + k + ')', aP('M0 -26 Q24 -20 24 6 Q20 28 0 28 Q-20 28 -24 6 Q-24 -20 0 -26Z', c) + aL('M-18 -8 Q0 -2 18 -8 M-22 4 Q0 12 22 4 M-18 16 Q0 22 18 16', dk(c, .38), 2) + aP('M-6 -24 L0 -36 L6 -24Z', '#e3b7a6', 1.4)); return s(34, 40, 1) + s(68, 50, .9) + s(44, 76, .72); },
+  pumpkin(c) { const big = c !== '#3f6b3a'; return aL('M50 26 Q50 12 60 8', '#7a8a4a', 7) + aE(24, 58, 18, 28, c) + aE(76, 58, 18, 28, c) + aE(36, 57, 18, 31, lt(c, .1)) + aE(64, 57, 18, 31, lt(c, .1)) + aE(50, 57, 17, 33, lt(c, .2)) + (big ? '' : aL('M22 42 l0 8 M38 38 l0 8 M50 34 l0 9 M62 38 l0 8 M78 42 l0 8', '#b9cf9a', 2.4)); },
+  radish() { return [-30, 30, -10, 12].map((r, i) => aG('translate(50 26) rotate(' + r + ')', aL('M0 4 L0 -14', '#cfe39a', 4) + aP('M0 -8 Q-10 -12 -7 -20 Q-9 -28 0 -32 Q9 -28 7 -20 Q10 -12 0 -8Z', i % 2 ? '#5fa24a' : '#74b45c', 1.5))).join('') + aP('M32 30 Q50 20 68 30 Q76 50 64 76 Q58 90 51 97 Q42 90 36 76 Q24 50 32 30Z', '#fdfcf4', 2, '#b8b594') + aP('M32 30 Q50 20 68 30 Q71 38 71 44 Q50 52 29 44 Q29 38 32 30Z', '#b9d98a', 1) + aL('M34 60 q6 3 10 0 M56 70 q5 2 8 -1', '#d0cba8', 1.8); },
+  leek() { return [[30, -8], [50, 0], [70, 8]].map((a, i) => aG('translate(' + a[0] + ' 94) rotate(' + a[1] + ')', aL('M-4 0 l-3 5 M0 0 l0 5 M4 0 l3 5', '#cbb893', 1.8) + aP('M-6 0 L-6 -48 L6 -48 L6 0 Q0 4 -6 0Z', '#fdfcf2', 1.8, '#a9b58a') + aP('M-6 -44 Q-8 -70 -16 -88 Q-4 -80 0 -62 Q4 -82 16 -90 Q8 -70 6 -44Z', '#4a944a', 1.8) + aP('M-6 -36 L6 -36 L6 -48 L-6 -48Z', '#b6d98c', 0))).join(''); },
+  carrot() { const c = '#ef8130'; return aG('rotate(24 50 50)', [-28, 0, 28].map(r => leaf(50, 28, 28, 9, r, '#5fae4a')).join('') + aP('M34 30 Q50 20 66 30 Q68 56 52 96 Q48 96 34 30Z', c) + aP('M34 30 Q50 20 66 30 Q66 62 50 97 Q36 64 34 30Z', c) + aL('M38 44 q6 3 11 0 M52 56 q5 2 9 0 M43 68 q5 2 9 0', dk(c, .28), 2)); },
+  lotus() { const c = '#e8d3b0', s = (x, y, r) => aC(x, y, r, c) + aC(x, y, r * .86, '#fbf3e2', 0) + rep(7, i => { const a = i * 51.4 * Math.PI / 180; return aE((x + r * .54 * Math.cos(a)).toFixed(1), (y + r * .54 * Math.sin(a)).toFixed(1), r * .16, r * .16, '#8a6a4a', 0, .8); }) + aC(x, y, r * .1, '#8a6a4a', 0); return s(66, 32, 26) + s(36, 62, 32); },
+  broccoli() { const c = '#3f8a45'; return aP('M40 52 L60 52 L58 92 L42 92Z', '#a9cf7c') + aL('M46 62 L32 54 M54 62 L68 54', '#a9cf7c', 7) + [[26, 44, 15], [74, 44, 15], [38, 28, 17], [62, 28, 17], [50, 44, 18]].map(p => aC(p[0], p[1], p[2], c)).join('') + [[24, 40], [34, 26], [44, 22], [60, 24], [70, 32], [76, 44], [50, 42], [40, 44], [58, 50]].map(p => aC(p[0], p[1], 2.6, lt(c, .35), 0)).join(''); },
+  ginger() { const c = '#dcb56c'; return aP('M10 56 Q8 40 24 38 Q30 22 42 28 Q50 34 48 42 Q60 38 64 28 Q72 14 84 24 Q92 36 80 46 Q92 54 88 68 Q78 80 66 70 Q58 78 50 72 Q46 90 32 86 Q24 78 28 70 Q12 70 10 56Z', c) + aL('M20 46 Q26 54 20 62 M40 34 Q44 46 38 56 M56 46 Q60 56 54 66 M72 30 Q78 36 74 44 M34 74 Q40 76 44 72', dk(c, .32), 2); },
+  /* ── 과일 ── */
+  strawberry() { const c = '#e63a3f'; return aP('M50 26 Q78 14 86 38 Q86 68 50 94 Q14 68 14 38 Q22 14 50 26Z', c) + [[32, 42], [50, 44], [68, 42], [40, 56], [60, 56], [50, 68], [34, 64], [66, 64], [50, 81]].map(p => aE(p[0], p[1], 1.7, 2.7, '#ffe08a', 0, 0)).join('') + [-70, -35, 0, 35, 70].map(r => leaf(50, 28, 24, 9, r, '#4f9e48')).join('') + aL('M50 16 L52 5', '#5a8a3f', 3.4); },
+  citrus(c, o) { return (o === 'flat' ? aE(50, 56, 41, 32, c) : o === 'bumpy' ? aP('M50 18 Q60 14 68 22 Q82 24 84 38 Q94 50 87 64 Q86 80 72 84 Q60 94 48 88 Q32 92 24 80 Q10 74 12 58 Q6 44 17 34 Q20 20 34 21 Q42 14 50 18Z', c) : aC(50, 55, 36, c)) + [[36, 62], [48, 72], [64, 66], [70, 50], [58, 54], [42, 48]].map(p => aC(p[0], p[1], 1.3, dk(c, .22), 0)).join('') + aE(32, 42, 5, 9, lt(c, .55), 30, 0) + aL('M50 ' + (o === 'flat' ? 26 : 21) + ' L50 13', '#6a7a3a', 3.4) + leaf(51, 17, 26, 9, 66, '#4a9a4a'); },
+  hallabong() { const c = '#f08c26'; return aP('M42 24 Q42 10 50 9 Q58 10 58 24 Q90 32 88 62 Q82 92 50 92 Q18 92 12 62 Q10 32 42 24Z', c) + aL('M44 26 Q38 32 32 34 M50 25 L50 33 M56 26 Q62 32 68 34', dk(c, .22), 2) + [[34, 62], [48, 74], [66, 66], [62, 50], [44, 54]].map(p => aC(p[0], p[1], 1.4, dk(c, .22), 0)).join('') + aE(26, 50, 4.6, 9, lt(c, .55), 24, 0) + leaf(52, 12, 24, 8, 72, '#4a9a4a'); },
+  chamoe() { const c = '#f3c52a', s = (x, y, r, k) => aG('translate(' + x + ' ' + y + ') rotate(' + r + ') scale(' + k + ')', aE(0, 0, 26, 37, c) + aP('M-15 -30 Q-24 0 -15 30', 'none', 3, '#fff6cf') + aP('M-5 -36 Q-9 0 -5 36', 'none', 3, '#fff6cf') + aP('M5 -36 Q9 0 5 36', 'none', 3, '#fff6cf') + aP('M15 -30 Q24 0 15 30', 'none', 3, '#fff6cf') + aL('M0 -37 L0 -44', '#8a8a4a', 4)); return s(34, 46, -14, .94) + s(68, 58, 18, .9); },
+  watermelon() { return aC(40, 42, 34, '#4a9a4a') + aL('M40 8 Q30 20 38 42 Q30 60 40 76 M22 14 Q14 30 22 44 Q16 58 24 70 M58 14 Q66 30 58 44 Q64 58 56 70', '#1f5a30', 4.4) + aP('M30 66 L94 50 Q96 86 66 94 Q40 92 30 66Z', '#3f8f45') + aP('M36 67 L90 54 Q90 80 65 87 Q45 86 36 67Z', '#f6f3dc', 0) + aP('M39 67 L87 55.5 Q86 77 65 83 Q48 82 39 67Z', '#ea4a4a', 0) + [[54, 70], [66, 66], [77, 63], [62, 76], [73, 73]].map(p => aE(p[0], p[1], 1.6, 2.6, '#2a1a1a', 10, 0)).join(''); },
+  roundf(c, o) { const s = (x, y, r) => aC(x, y, r, c) + (o ? aL('M' + x + ' ' + (y - r + 2) + ' Q' + (x + r * .42) + ' ' + y + ' ' + x + ' ' + (y + r - 3), dk(c, .25), 2) : '') + aE(x - r * .45, y - r * .35, r * .15, r * .28, lt(c, .55), 28, 0) + aL('M' + x + ' ' + (y - r + 1) + ' l2 -7', '#7a5a3a', 2.8); return s(66, 38, 23) + s(34, 52, 26) + s(68, 74, 20) + leaf(36, 20, 24, 8, 50, '#58a04a'); },
+  berry(c) { const s = (x, y) => [[0, -15], [-9, -10], [9, -10], [-13, 0], [0, -3], [13, 0], [-9, 9], [9, 9], [0, 14]].map(p => aC(x + p[0], y + p[1], 6.6, c, 1.4) + aC(x + p[0] - 2, y + p[1] - 2, 1.5, lt(c, .5), 0)).join('') + [-50, 0, 50].map(r => leaf(x, y - 18, 13, 6, r, '#5fae4a')).join(''); return s(32, 40) + s(70, 44) + s(50, 76); },
+  cluster(c) { const p = [[34, 34], [54, 28], [72, 38], [26, 54], [46, 50], [66, 58], [82, 58], [36, 72], [56, 74], [74, 78]]; return aL('M50 10 Q48 20 46 30 M50 12 Q60 20 68 30', '#7a6a3a', 3) + leaf(50, 14, 24, 9, -76, '#5a9e4a') + p.map(a => aC(a[0], a[1], 11, c) + aC(a[0] - 3.5, a[1] - 3.5, 2.6, lt(c, .55), 0) + aP('M' + (a[0] + 1) + ' ' + (a[1] - 1) + ' l3 3 l3 -3', 'none', 1.4, dk(c, .5))).join(''); },
+  grape(c) { const p = [[28, 34], [42, 32], [58, 32], [72, 34], [35, 46], [50, 45], [65, 46], [28, 57], [43, 58], [57, 58], [72, 57], [36, 70], [50, 71], [64, 70], [43, 82], [57, 82], [50, 92]]; return aL('M50 26 L50 6 M42 8 L58 5', '#7a5a3a', 4) + leaf(52, 16, 28, 14, 70, '#5a9e4a') + p.map(a => aC(a[0], a[1], 8.6, c, 1.6) + aC(a[0] - 2.8, a[1] - 2.8, 2, lt(c, .6), 0)).join(''); },
+  peach() { const c = '#f7a58a'; return aP('M50 24 Q82 14 90 46 Q88 80 50 94 Q12 80 10 46 Q18 14 50 24Z', c) + aP('M50 24 Q82 14 90 46 Q88 80 52 93 Q74 64 50 24Z', '#f27d78', 0) + aL('M50 26 Q40 58 50 92', '#c9574f', 2.2) + leaf(48, 24, 30, 10, -62, '#5aa34c') + leaf(52, 24, 28, 10, 62, '#6fb25c') + aE(26, 46, 4.6, 9, '#ffe0d0', 24, 0); },
+  melon() { const c = '#a9c87c'; return aL('M50 20 L50 8 M38 9 L62 7', '#8a9a5a', 5) + aC(50, 56, 38, c) + aL('M24 30 Q40 46 34 90 M50 18 Q56 54 50 94 M76 30 Q60 50 68 88 M14 48 Q48 40 86 50 M13 66 Q48 58 87 68 M26 84 Q50 74 76 82', '#eef3d4', 2.2); },
+  fig() { return aP('M36 10 Q40 4 46 10 Q50 24 66 40 Q78 62 58 76 Q38 86 20 72 Q6 54 24 36 Q34 24 36 10Z', '#7a4a6a') + aL('M38 20 Q26 46 34 76 M42 20 Q50 46 46 78', '#a87c98', 2) + aP('M70 40 Q94 50 92 72 Q84 94 62 90 Q46 82 50 64 Q56 48 70 40Z', '#f4e6cf', 2, '#7a4a6a') + aP('M70 50 Q86 58 84 72 Q78 86 64 82 Q54 76 58 64 Q62 54 70 50Z', '#d9566a', 1.2) + [[68, 62], [76, 66], [66, 72], [74, 76], [70, 68]].map(p => aC(p[0], p[1], 1.5, '#f9dca0', 0)).join(''); },
+  apple() { const c = '#d93a35'; return aP('M50 28 Q76 16 88 40 Q92 72 66 92 Q58 94 50 89 Q42 94 34 92 Q8 72 12 40 Q24 16 50 28Z', c) + aP('M36 27 Q50 36 64 27 Q50 24 36 27Z', '#8a2420', 0) + aL('M50 30 Q50 16 56 8', STEM, 4) + leaf(53, 18, 26, 10, 66, '#5aa34c') + aE(26, 46, 5, 11, '#ff9c8e', 20, 0) + [[60, 58], [70, 50], [48, 70], [64, 74]].map(p => aC(p[0], p[1], 1.4, '#ffc9a8', 0)).join(''); },
+  pear() { const c = '#d9ad5c'; return aC(50, 57, 37, c) + aL('M50 21 Q49 12 56 5', STEM, 4.4) + aP('M40 22 Q50 30 60 22', 'none', 2.4, dk(c, .3)) + [[34, 50], [46, 62], [60, 48], [68, 64], [40, 76], [58, 80], [30, 64], [72, 48], [50, 40]].map(p => aC(p[0], p[1], 1.5, '#a87c38', 0)).join('') + aE(28, 44, 4.6, 9, lt(c, .5), 26, 0); },
+  persimmon() { const c = '#ee8a2c'; return aP('M50 28 Q84 22 90 52 Q88 88 50 90 Q12 88 10 52 Q16 22 50 28Z', c) + rep(4, i => aG('rotate(' + (i * 90 + 45) + ' 50 32)', aP('M50 32 Q40 22 50 12 Q60 22 50 32Z', '#7f9a4a', 1.6))) + aC(50, 32, 4, '#6a5a34', 1.4) + aE(26, 56, 4.8, 11, lt(c, .55), 16, 0); },
+  daechu() { const c = '#9c3a28', s = (x, y, r) => aG('translate(' + x + ' ' + y + ') rotate(' + r + ')', aE(0, 0, 15, 21, c) + aL('M-6 -10 Q-2 0 -7 10 M5 -12 Q8 0 4 12', dk(c, .35), 1.8) + aE(-6, -6, 2.4, 5, lt(c, .5), 10, 0) + aL('M0 -21 l0 -5', STEM, 2.6)); return s(32, 40, -16) + s(66, 36, 14) + s(50, 74, 4) + leaf(48, 18, 18, 7, 20, '#6fae4a'); },
+  /* ── 버섯·곡식 ── */
+  mushroom(c) { return aP('M40 50 L62 50 Q60 74 66 92 L36 92 Q42 74 40 50Z', '#f7eedb', 2, '#b9a27c') + aP('M8 52 Q10 14 50 12 Q90 14 92 52 Q72 62 50 60 Q28 62 8 52Z', c) + aP('M14 53 Q50 46 86 53 Q70 61 50 60 Q30 61 14 53Z', '#ecdcc0', 1.4) + [[30, 32], [48, 26], [66, 32], [40, 42], [60, 42]].map(p => aL('M' + (p[0] - 4) + ' ' + p[1] + ' l4 -3 l4 3', lt(c, .5), 2)).join(''); },
+  chestnut() { const c = '#8a4a28', s = (x, y, k) => aG('translate(' + x + ' ' + y + ') scale(' + k + ')', aP('M0 -30 Q8 -20 24 -10 Q36 8 24 26 Q0 34 -24 26 Q-36 8 -24 -10 Q-8 -20 0 -30Z', c) + aP('M-24 26 Q-30 18 -30 12 Q0 22 30 12 Q30 18 24 26 Q0 34 -24 26Z', '#d9b784', 1.4) + aE(-10, -6, 3.4, 8, lt(c, .4), 24, 0)); return s(66, 38, .92) + s(36, 58, 1); },
+  peanut() { const c = '#d9b26c', s = (x, y, r) => aG('translate(' + x + ' ' + y + ') rotate(' + r + ')', aP('M-32 0 Q-34 -17 -16 -16 Q-4 -9 6 -14 Q30 -20 32 0 Q30 18 6 13 Q-4 9 -16 16 Q-34 17 -32 0Z', c) + aL('M-22 -8 l4 6 l-4 6 M-10 -5 l3 5 l-3 5 M8 -8 l4 7 l-4 8 M20 -9 l4 8 l-4 9', dk(c, .28), 1.8)); return s(44, 32, -18) + s(56, 66, 10); },
+  beans(c) { return aP('M8 58 L92 58 Q88 90 50 92 Q12 90 8 58Z', '#c9a06a') + aL('M14 68 Q50 78 86 68', '#a87e4c', 2) + [[22, 52], [36, 54], [50, 55], [64, 54], [78, 52], [29, 42], [43, 43], [57, 43], [71, 42], [36, 32], [50, 31], [64, 32], [50, 21]].map((p, i) => aE(p[0], p[1], 8, 6.4, c, (i * 37) % 50 - 25) + aL('M' + (p[0] - 3) + ' ' + (p[1] - 1) + ' l5 0', lt(c, .75), 1.8)).join(''); },
+  insam() { const c = '#ecd9ac'; return leaf(50, 18, 16, 6, -40, '#5aa34c') + leaf(50, 18, 16, 6, 40, '#5aa34c') + leaf(50, 18, 17, 6, 0, '#5aa34c') + aP('M40 20 Q50 14 60 20 Q68 34 62 48 Q70 66 72 92 Q60 76 52 60 Q42 78 28 94 Q32 68 38 48 Q32 34 40 20Z', c) + aL('M42 28 Q50 32 58 28 M40 38 Q50 43 61 38', dk(c, .28), 1.8) + aL('M38 34 Q24 40 14 36 M62 34 Q78 38 88 32 M34 72 l-12 4 M68 74 l12 2', dk(c, .22), 2.4); },
+  rice() { return aP('M12 50 L88 50 Q86 84 62 90 L38 90 Q14 84 12 50Z', '#4c7fb0') + aL('M20 64 Q50 74 80 64', '#d7e8f6', 3) + aP('M14 50 Q14 26 34 24 Q42 10 56 18 Q74 16 78 32 Q88 38 86 50Z', '#fffdf6', 2, '#c9c0a4') + [[30, 38], [42, 30], [54, 34], [66, 30], [72, 42], [46, 42], [60, 44], [34, 46]].map((p, i) => aE(p[0], p[1], 3.6, 1.8, '#f1ead2', (i * 53) % 90 - 45, .8, '#cfc5a5')).join('') + aL('M38 14 q4 -5 0 -10 M52 11 q4 -5 0 -9 M66 14 q4 -5 0 -10', '#c9c0b0', 2.2); }
+};
+const artG = spec => { const [k, ...a] = spec.split(':'); return ART[k](...a); };
+const artSVG = (spec, cls) => '<svg class="art' + (cls ? ' ' + cls : '') + '" viewBox="0 0 100 100" aria-hidden="true">' + artG(spec) + '</svg>';
+
+/* 공휴일 — 관공서의 공휴일에 관한 규정으로 셈한 값(대체공휴일 포함, 달력 만들기 도구와 같은 셈). [월일, 이름] */
+const HOL = {2026: [[101, '신정'], [216, '설 연휴'], [217, '설날'], [218, '설 연휴'], [301, '삼일절'], [302, '대체공휴일'], [501, '노동절'], [505, '어린이날'], [524, '부처님오신날'], [525, '대체공휴일'], [603, '지방선거'], [606, '현충일'], [717, '제헌절'], [815, '광복절'], [817, '대체공휴일'], [924, '추석 연휴'], [925, '추석'], [926, '추석 연휴'], [1003, '개천절'], [1005, '대체공휴일'], [1009, '한글날'], [1225, '성탄절']],
+  2027: [[101, '신정'], [206, '설 연휴'], [207, '설날'], [208, '설 연휴'], [209, '대체공휴일'], [301, '삼일절'], [501, '노동절'], [503, '대체공휴일'], [505, '어린이날'], [513, '부처님오신날'], [606, '현충일'], [717, '제헌절'], [719, '대체공휴일'], [815, '광복절'], [816, '대체공휴일'], [914, '추석 연휴'], [915, '추석'], [916, '추석 연휴'], [1003, '개천절'], [1004, '대체공휴일'], [1009, '한글날'], [1011, '대체공휴일'], [1225, '성탄절'], [1227, '대체공휴일']],
+  2028: [[101, '신정'], [126, '설 연휴'], [127, '설날'], [128, '설 연휴'], [301, '삼일절'], [412, '국회의원 선거'], [501, '노동절'], [502, '부처님오신날'], [505, '어린이날'], [606, '현충일'], [717, '제헌절'], [815, '광복절'], [1002, '추석 연휴'], [1003, '추석·개천절'], [1004, '추석 연휴'], [1005, '대체공휴일'], [1009, '한글날'], [1225, '성탄절']]};
+
+/* ════════════════════════════════════════════════════════════
+   화면 — 이달의 제철 · 언제가 제철 · 자세히 창 · 제철 도장
+   ════════════════════════════════════════════════════════════ */
+const MCOL = ['#3f6f9e', '#5a6fa8', '#5f8f3e', '#c2557a', '#3f8a4a', '#2f8a72', '#1f7fa3', '#c24a35', '#b0681c', '#b4511e', '#8a5a34', '#43618f'];
+const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
+const ST = { m: 1, cat: 'all', more: false, q: '', id: '', noSea: false, cal: 'month', ccat: 'all', yr: 0 };
+const at = (x, m) => x.s[(m + 11) % 12];                 /* m 은 1~12, 0 과 13 도 된다 */
+const THIS = () => new Date().getMonth() + 1;
+/* 이어지는 달 묶음. 12월에서 1월로 넘어가는 것도 하나로 */
+function runs(s, min) {
+  const on = s.map(v => v >= min); if (on.every(Boolean)) return [[1, 12, true]]; if (!on.some(Boolean)) return [];
+  const st = on.findIndex((v, i) => v && !on[(i + 11) % 12]), out = []; let cur = null;
+  for (let k = 0; k < 12; k++) { const i = (st + k) % 12; if (on[i]) { if (cur) cur[1] = i + 1; else cur = [i + 1, i + 1]; } else if (cur) { out.push(cur); cur = null; } }
+  if (cur) out.push(cur); return out;
+}
+const runTxt = r => r.map(([a, b, all]) => all ? '한 해 내내' : a === b ? a + '월' : a + '월\u2060~\u2060' + b + '월').join(', ');
+/* 이달의 상태 */
+function stateOf(x, m) {
+  const v = at(x, m), p = at(x, m - 1), n = at(x, m + 1);
+  return { v, isNew: v > 0 && !p, isLast: v > 0 && !n, g: v === 2 ? 'peak' : v ? (!p ? 'start' : !n ? 'last' : 'rest') : 'off' };
+}
+const inCat = (x, c) => c === 'all' || x.c === c;
+const byPop = m => (a, b) => (at(b, m) - at(a, m)) || (b.w - a.w) || (ITEMS.indexOf(a) - ITEMS.indexOf(b));
+const listOf = (m, c) => ITEMS.filter(x => at(x, m) > 0 && inCat(x, c)).sort(byPop(m));
+/* 갈래를 섞어 앞에서부터 n 개 — 한 갈래로 쏠리지 않게 */
+function mixTop(m, c, n, min) {
+  const L = listOf(m, c).filter(x => at(x, m) >= (min || 1)); if (c !== 'all') return L.slice(0, n);
+  const q = { sea: [], veg: [], fruit: [], etc: [] }; L.forEach(x => q[x.c].push(x));
+  const out = [], turn = ['sea', 'veg', 'fruit', 'sea', 'veg', 'etc'];
+  for (let i = 0; out.length < n && i < 200; i++) { const x = q[turn[i % 6]].shift(); if (x) out.push(x); }
+  return out;
+}
+const official = (x, m) => (OFF[x.id] || []).includes(m);
+const chipHTML = (k, n, on) => '<button type="button" class="chip' + (on ? ' on' : '') + '" data-k="' + k + '" aria-pressed="' + !!on + '">' + n + '</button>';
+const cardHTML = (x, m) => {
+  const st = stateOf(x, m), tag = st.v === 2 ? (st.isLast ? '이달까지' : st.isNew ? '이제 시작' : '') : '';
+  return '<li><button type="button" class="it" data-id="' + x.id + '"><span class="ph">' + artSVG(x.art) + (official(x, m) ? '<i class="off" title="정부가 이달의 품목으로 뽑음">★</i>' : '') + (tag ? '<em class="tg">' + tag + '</em>' : '') + '</span><b>' + x.n + '</b></button></li>';
+};
+const pill = (x, star) => '<button type="button" class="nx" data-id="' + x.id + '">' + artSVG(x.art) + x.n + (star ? '<i>★</i>' : '') + '</button>';
+const GROUPS = [['peak', '지금 한창'], ['start', '이제 나오기 시작'], ['last', '이달이 마지막'], ['rest', '이달에도 나와요']];
+const SHOW = () => window.innerWidth >= 980 ? 18 : window.innerWidth >= 560 ? 15 : 12;
+function drawMonths() {
+  $('mons').innerHTML = MONTHS.map(m => '<button type="button" class="mb' + (m === ST.m ? ' on' : '') + '" data-m="' + m + '" style="--mc:' + MCOL[m - 1] + '" aria-pressed="' + (m === ST.m) + '">' + m + '<small>월</small>' + (m === THIS() ? '<i>이달</i>' : '') + '</button>').join('');
+}
+function drawStage() {
+  const m = ST.m, L = listOf(m, ST.cat); document.documentElement.style.setProperty('--mc', MCOL[m - 1]);
+  drawMonths(); $('cCat').innerHTML = CATS.map(c => chipHTML(c.k, c.n, c.k === ST.cat)).join('');
+  const cat = ST.cat === 'all' ? '제철음식' : '제철 ' + CATS.find(c => c.k === ST.cat).n;
+  $('stTt').textContent = m + '월 ' + cat;
+  const pk = L.filter(x => at(x, m) === 2), top = mixTop(m, ST.cat, 5, 2);
+  $('stSub').innerHTML = pk.length ? '<b>' + top.map(x => x.n).join('·') + '</b>' + (pk.length > top.length ? ' 등 ' : ' ') + pk.length + '가지가 한창이에요.' : L.length ? '한창인 것은 없지만 ' + L.length + '가지가 나와요.' : '이달에 나오는 것이 없어요. 다른 갈래를 골라 보세요.';
+  /* 갈래를 섞어 앞쪽에 보이게 */
+  const order = mixTop(m, ST.cat, 200), rank = new Map(order.map((x, i) => [x.id, i]));
+  $('groups').innerHTML = GROUPS.map(([k, n]) => {
+    const g = L.filter(x => stateOf(x, m).g === k).sort((a, b) => rank.get(a.id) - rank.get(b.id)); if (!g.length) return '';
+    const cut = k === 'peak' && !ST.more && g.length > SHOW() + 2 ? SHOW() : g.length;
+    if (k !== 'peak') return '<h3 class="gh g-' + k + '">' + n + ' <em>' + g.length + '</em></h3><div class="nxl">' + g.map(x => pill(x, official(x, m))).join('') + '</div>';
+    return '<h3 class="gh g-' + k + '">' + n + ' <em>' + g.length + '</em></h3><ul class="its">' + g.slice(0, cut).map(x => cardHTML(x, m)).join('') + '</ul>' + (cut < g.length ? '<button type="button" class="btn wide" id="bMore">나머지 ' + (g.length - cut) + '가지 더 보기</button>' : '');
+  }).join('');
+}
+/* ── 12달 막대 ── */
+const barHTML = (x, m) => '<ol class="bar" aria-label="' + x.n + ' 나오는 때">' + MONTHS.map(k => '<li class="v' + at(x, k) + (k === m ? ' now' : '') + ((BAN[x.id] || [, []])[1].includes(k) ? ' ban' : '') + '"><i></i>' + k + '</li>').join('') + '</ol>';
+function seasonLine(x) {
+  const a = runs(x.s, 2), b = runs(x.s, 1), p = runTxt(a), q = runTxt(b);
+  return a.length ? (p === '한 해 내내' ? '한 해 내내 한창이에요' : p + '이 한창이에요') + (q !== p && q ? (q === '한 해 내내' ? '. 한 해 내내 나와요' : '. 나오는 때는 ' + q + '이에요') : '') + '.' : q + (q === '한 해 내내' ? ' 나와요.' : '에 나와요.');
+}
+function nowLine(x, m) {
+  const st = stateOf(x, m), w = m === THIS() ? '지금' : m + '월';
+  if (st.v === 2) return ['on', w + ' 한창이에요' + (st.isLast ? ' · ' + m + '월까지' : '')];
+  if (st.v === 1) return ['mid', w + '도 나와요' + (st.isNew ? ' · 이제 시작' : st.isLast ? ' · 이달이 마지막' : '')];
+  let k = m; do { k = k % 12 + 1; } while (!at(x, k)); return ['no', w + (w === '지금' ? '은' : '은') + ' 제철이 아니에요 · ' + k + '월부터 나와요'];
+}
+/* ── 언제가 제철 ── */
+const norm = s => s.toLowerCase().replace(/제철|시기|언제|[\s?~!.,·]/g, '');
+function search(q) {
+  const k = norm(q); if (!k) return [];
+  return ITEMS.map(x => { const nm = norm(x.n), al = x.al.map(norm); return [x, nm === k || al.includes(k) ? 0 : nm.startsWith(k) || nm.includes(k) ? 1 : al.some(a => a.includes(k)) ? 2 : k.length > 1 && k.includes(nm) && nm.length > 1 ? 3 : 9]; })
+    .filter(r => r[1] < 9).sort((a, b) => a[1] - b[1] || b[0].w - a[0].w).slice(0, 5).map(r => r[0]);
+}
+const POPQ = ['ttalgi', 'honge', 'kkotge', 'bangeo', 'kkomak', 'gul', 'jukkumi', 'muhwagwa', 'boksunga', 'jeoneo'];
+function drawFind() {
+  const demo = !norm(ST.q), L = demo ? [BY[POPQ.find(id => at(BY[id], THIS()) === 2) || POPQ[0]]] : search(ST.q);
+  $('popq').innerHTML = POPQ.map(id => chipHTML(id, BY[id].n, !demo && L.length > 0 && L[0].id === id)).join('');
+  $('ans').innerHTML = !L.length ? '<p class="empty">「' + esc(ST.q.trim().slice(0, 20)) + '」 자료는 아직 없어요. 다른 이름으로 찾아 보세요.</p>' :
+    L.map((x, i) => { const n = nowLine(x, THIS()); return '<article class="an' + (i ? ' sm' : '') + '"><button type="button" class="ph" data-id="' + x.id + '" aria-label="' + x.n + ' 자세히">' + artSVG(x.art) + '</button><div><h3>' + x.n + ' <span class="st ' + n[0] + '">' + n[1] + '</span></h3><p>' + josa(x.n, '은', '는') + ' ' + seasonLine(x) + '</p>' + barHTML(x, THIS()) + '<button type="button" class="lk" data-id="' + x.id + '">고르는 법·먹는 법 보기</button></div></article>'; }).join('');
+}
+/* ── 자세히 창 ── */
+let backTo = null;
+const ROLE = { k: '국·탕', m: '으뜸 요리', s: '반찬', d: '후식·간식' };
+function openItem(id) {
+  const x = BY[id]; if (!x) return; if (!$('sheet').classList.contains('on')) backTo = document.activeElement; ST.id = id;
+  const n = nowLine(x, ST.m), off = OFF[id] || [], ban = BAN[id];
+  const eat = ['m', 'k', 's', 'd'].map(r => [r, x.eat.filter(e => e.r === r).map(e => e.n)]).filter(a => a[1].length);
+  $('shBody').innerHTML = '<div class="shh"><span class="ph">' + artSVG(x.art) + '</span><div><h2 id="shTt">' + x.n + '</h2><span class="st ' + n[0] + '">' + n[1] + '</span></div></div>' +
+    '<p class="shl">' + seasonLine(x) + '</p>' + barHTML(x, ST.m) + '<p class="leg"><span><i class="v2"></i>한창</span><span><i class="v1"></i>나옴</span>' + (ban && ban[1].length ? '<span><i class="vb"></i>잡지 않는 때</span>' : '') + '</p>' +
+    '<dl class="shd"><dt>고르기</dt><dd>' + x.pick + '</dd><dt>보관</dt><dd>' + x.keep + '</dd><dt>먹기</dt><dd>' + eat.map(a => '<span class="eat"><em>' + ROLE[a[0]] + '</em>' + a[1].join(', ') + '</span>').join('') + '</dd></dl>' +
+    '<p class="tipb">' + x.tip + '</p>' +
+    (ban ? '<p class="banb"><b>금어기</b> ' + ban[0] + '. 이때 파는 것은 미리 잡아 두었거나 기른 것, 수입한 것이에요.</p>' : '') +
+    (off.length ? '<p class="offb">★ ' + (x.c === 'sea' ? '해양수산부 「이달의 수산물」' : '농식품부 「이달의 제철 농산물」') + '에 뽑힌 달: ' + off.join('·') + '월</p>' : '');
+  $('shEat').textContent = ATE[id] ? '✔ 먹었어요 (되돌리기)' : '먹었어요 도장 찍기'; $('shEat').classList.toggle('pri', !ATE[id]);
+  $('sheet').classList.add('on'); document.body.classList.add('lock'); $('shBox').scrollTop = 0; $('shX').focus({ preventScroll: true }); AD.sync();
+}
+function closeItem() { if (!$('sheet').classList.contains('on')) return; $('sheet').classList.remove('on'); document.body.classList.remove('lock'); ST.id = ''; if (backTo && document.contains(backTo)) backTo.focus({ preventScroll: true }); AD.sync(); }
+/* ── 제철 도장 ── 먹은 것은 이 브라우저에만 남는다 */
+let ATE = {};
+function toggleAte(id) { if (ATE[id]) delete ATE[id]; else ATE[id] = new Date().getFullYear(); store('ate', ATE); drawStamp(); }
+function drawStamp() {
+  const m = ST.m, y = new Date().getFullYear(), L = mixTop(m, 'all', 12, 2), n = L.filter(x => ATE[x.id] === y).length, all = Object.values(ATE).filter(v => v === y).length;
+  $('spTt').textContent = m + '월 제철 도장'; $('spN').textContent = n + ' / ' + L.length;
+  $('spBar').style.width = (n / L.length * 100) + '%';
+  $('spL').innerHTML = L.map(x => { const on = ATE[x.id] === y; return '<li><button type="button" class="sp' + (on ? ' on' : '') + '" data-id="' + x.id + '" aria-pressed="' + on + '">' + artSVG(x.art) + '<b>' + x.n + '</b>' + (on ? '<i>먹음</i>' : '') + '</button></li>'; }).join('');
+  $('spS').textContent = all ? '올해 먹은 제철음식 ' + all + '가지' : '먹은 것을 눌러 도장을 찍어 보세요.';
+}
+/* ── 다음 달 ── */
+function drawNext() {
+  const m = ST.m, k = m % 12 + 1, mini = x => pill(x);
+  const last = ITEMS.filter(x => at(x, m) && !at(x, k)).sort((a, b) => b.w - a.w).slice(0, 6), neu = ITEMS.filter(x => !at(x, m) && at(x, k)).sort((a, b) => b.w - a.w).slice(0, 8);
+  $('nxA').textContent = m + '월이 지나면 들어가요'; $('nxB').textContent = k + '월에 새로 나와요';
+  $('nxAl').innerHTML = last.map(mini).join('') || '<span class="empty">없어요</span>'; $('nxBl').innerHTML = neu.map(mini).join('') || '<span class="empty">없어요</span>';
+}
+function setMonth(m) { ST.m = m; ST.more = false; MEAL = {}; drawAll(); }
+function drawAll() { drawStage(); drawStamp(); drawNext(); drawMeal(); drawCal(); }
+function shareMonth(id) {
+  const url = baseUrl() + (id ? '#i=' + id : '#m=' + ST.m), title = id ? BY[id].n + ' 제철은 언제?' : ST.m + '월 제철음식';
+  if (navigator.share && matchMedia('(pointer:coarse)').matches) { navigator.share({ title, url }).catch(() => {}); return; }
+  copyText(url, '링크를 복사했어요. 열면 같은 화면이 나와요.');
+}
+function readHash() {
+  const h = location.hash, a = /[#&]m=(\d{1,2})(?!\d)/.exec(h), b = /[#&]i=([a-z]+)/.exec(h); let r = false;
+  if (a && +a[1] >= 1 && +a[1] <= 12) { ST.m = +a[1]; ST.more = false; MEAL = {}; r = true; }
+  if (b && BY[b[1]]) { ST.want = b[1]; r = true; }
+  return r;
+}
+
+/* ════════════════════════════════════════════════════════════
+   이달의 제철 밥상 — 국·으뜸 요리·반찬·후식을 이달 나오는 재료로 짠다
+   ════════════════════════════════════════════════════════════ */
+let MEAL = {};
+const SLOTS = [['m', '으뜸 요리'], ['k', '국·탕'], ['s', '반찬'], ['d', '후식']];
+const SEAWORD = /도다리|굴|새우|낙지|멸치|조개|김밥|미역/;
+/* 이달 나오는 재료의 요리 가운데 자리 r 에 놓을 것 [재료, 요리, 무게] */
+function dishes(m, r, noSea) {
+  const out = []; ITEMS.forEach(x => { const v = at(x, m); if (!v || (noSea && x.c === 'sea')) return; x.eat.forEach(e => { if (e.r === r && !(noSea && SEAWORD.test(e.n))) out.push([x, e.n, v === 2 ? 4 : 1]); }); }); return out;
+}
+function pickDish(r) {
+  const used = SLOTS.map(s => s[0]).filter(k => k !== r && MEAL[k]).map(k => MEAL[k][0].id), old = MEAL[r] && MEAL[r][1];
+  let L = dishes(ST.m, r, ST.noSea).filter(d => !used.includes(d[0].id)); if (L.length > 1) L = L.filter(d => d[1] !== old); if (!L.length) L = dishes(ST.m, r, ST.noSea);
+  if (!L.length) return null; let t = Math.random() * L.reduce((a, d) => a + d[2], 0); for (const d of L) { t -= d[2]; if (t <= 0) return d; } return L[L.length - 1];
+}
+function rollMeal() { MEAL = {}; SLOTS.forEach(s => { MEAL[s[0]] = pickDish(s[0]); }); }
+function drawMeal() {
+  if (!MEAL.m) rollMeal();
+  $('mlTt').textContent = ST.m + '월 제철 밥상'; $('noSea').checked = ST.noSea;
+  $('meal').innerHTML = SLOTS.map(([k, n]) => { const d = MEAL[k]; return d ? '<li><span class="plate">' + artSVG(d[0].art) + '</span><em>' + n + '</em><b>' + d[1] + '</b><small>' + (d[1].includes(d[0].n) && d[0].n.length === d[1].length ? '그대로 먹기' : '재료 ' + d[0].n) + '</small><button type="button" class="rr" data-k="' + k + '" aria-label="' + n + ' 다시 뽑기">다시</button></li>' : ''; }).join('');
+}
+function mealText() {
+  const L = SLOTS.filter(s => MEAL[s[0]]);
+  return ST.m + '월 제철 밥상\n' + L.map(([k, n]) => n + ': ' + MEAL[k][1]).join('\n') + '\n\n장볼 것\n' + [...new Set(L.map(s => MEAL[s[0]][0]))].map(x => '- ' + x.n + ' (' + x.pick + ')').join('\n');
+}
+
+/* ════════════════════════════════════════════════════════════
+   제철음식 달력 — A4 세로. 1240×1754 좌표에 그리고 배율로 크게 만든다
+   한 해 한 장 · 고른 달 한 장 · 열두 장(날짜 칸을 넣을 수 있다)
+   ════════════════════════════════════════════════════════════ */
+const PW = 1240, PH = 1754;
+const FONT = '"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
+const TXT = (g, s, x, y, font, c) => { g.font = font + ' ' + FONT; g.fillStyle = c; g.fillText(s, x, y); };
+function rrect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+/* 폭에 맞게 글자를 줄여 한 줄로 */
+function fit(g, s, x, y, maxW, size, wt, c) { do { g.font = wt + ' ' + size + 'px ' + FONT; if (g.measureText(s).width <= maxW) break; size--; } while (size > 11); g.fillStyle = c; g.fillText(s, x, y); return size; }
+function wrap(g, s, maxW) { const out = []; let line = ''; s.split(' ').forEach(w => { const t = line ? line + ' ' + w : w; if (line && g.measureText(t).width > maxW) { out.push(line); line = w; } else line = t; }); if (line) out.push(line); return out; }
+const IMGS = {};
+function artImg(spec) {
+  return IMGS[spec] || (IMGS[spec] = new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => { delete IMGS[spec]; rej(new Error('art')); }; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260" viewBox="0 0 100 100">' + artG(spec) + '</svg>'); }));
+}
+/* 쓸 그림을 먼저 모두 읽고 나서 그린다 — 그리는 도중에는 기다리지 않는다 */
+async function loadArts(list) { const m = {}; await Promise.all([...new Set(list)].map(async x => { m[x.id] = await artImg(x.art); })); return m; }
+const catName = c => c === 'all' ? '제철음식' : c === 'sea' ? '제철 수산물' : c === 'veg' ? '제철 채소·나물' : c === 'fruit' ? '제철 과일' : '제철 버섯·곡식';
+const FOOT = '산지와 그해 날씨에 따라 조금씩 달라져요 · 해양수산부 「이달의 수산물」, 농식품부 「이달의 제철 농산물」을 바탕으로 정리';
+function cell(g, A, x, cx, y, s, fs, mark) {
+  g.drawImage(A[x.id], cx - s / 2, y, s, s); g.textAlign = 'center';
+  fit(g, x.n, cx, y + s + fs * .78, s * 1.5, fs, '800', '#33291f');
+  if (mark) { g.beginPath(); g.arc(cx + s * .46, y + s * .1, s * .13, 0, 7); g.fillStyle = '#d9532a'; g.fill(); TXT(g, '★', cx + s * .46, y + s * .11, '700 ' + Math.round(s * .16) + 'px', '#fff'); }
+}
+/* ── 한 해 한 장 ── */
+async function pageYear(g, cat, yr) {
+  const sets = MONTHS.map(m => mixTop(m, cat, 6, 1)), A = await loadArts(sets.flat());
+  g.fillStyle = '#fdf8ec'; g.fillRect(0, 0, PW, PH); g.textBaseline = 'middle'; g.textAlign = 'center';
+  TXT(g, (yr ? yr + '년 ' : '') + catName(cat) + ' 달력', PW / 2, 84, '900 66px', '#2c4a2e'); TXT(g, '달마다 가장 맛있을 때, 한눈에', PW / 2, 144, '700 26px', '#7a6a55');
+  const w = 378, h = 372, gx = 16, x0 = (PW - w * 3 - gx * 2) / 2;
+  MONTHS.forEach((m, i) => {
+    const x = x0 + (i % 3) * (w + gx), y = 180 + Math.floor(i / 3) * (h + 12), c = MCOL[i];
+    rrect(g, x, y, w, h, 20); g.fillStyle = '#fff'; g.fill(); g.save(); rrect(g, x, y, w, h, 20); g.clip(); g.fillStyle = c; g.fillRect(x, y, w, 50); g.restore(); rrect(g, x, y, w, h, 20); g.strokeStyle = c; g.lineWidth = 2.5; g.stroke();
+    g.textAlign = 'center'; TXT(g, m + '월', x + w / 2, y + 27, '900 32px', '#fff');
+    sets[i].forEach((it, k) => cell(g, A, it, x + 65 + (k % 3) * 124, y + 62 + Math.floor(k / 3) * 124, 88, 21));
+    const has = new Set(sets[i].map(a => a.id)), rest = listOf(m, cat).filter(a => !has.has(a.id)).map(a => a.n);
+    g.font = '600 18px ' + FONT; let s = '', n = 0; for (const t of rest) { const k = s ? s + '\u00a0· ' + t : t; if (wrap(g, k, w - 34).length > 2) break; s = k; n++; }
+    g.textAlign = 'center'; const L = wrap(g, s, w - 34); L.forEach((t, k) => TXT(g, t, x + w / 2, y + h - (L.length === 2 ? 45 - k * 24 : 34), '600 18px', '#6d5f4d'));
+  });
+  g.textAlign = 'center'; TXT(g, FOOT, PW / 2, PH - 26, '600 17px', '#8a7a64');
+}
+/* ── 한 달 한 장 ── */
+async function pageMonth(g, m, cat, yr) {
+  const c = MCOL[m - 1], SEC = cat === 'all' ? [['sea', '수산물'], ['veg', '채소·나물'], ['fe', '과일·버섯·곡식']] : [[cat, CATS.find(a => a.k === cat).n]];
+  const all = listOf(m, 'all'), top = yr ? 1030 : 1306, one = listOf(m, cat).length, cols = cat === 'all' ? 7 : one <= 8 ? 4 : one <= 15 ? 5 : yr ? 7 : 6, maxR = cat === 'all' ? (yr ? 1 : 2) : yr ? 3 : 4;
+  const sets = SEC.map(([k]) => (k === 'fe' ? all.filter(x => x.c === 'fruit' || x.c === 'etc') : all.filter(x => x.c === k)));
+  const pickN = maxR * cols, A = await loadArts(sets.flatMap(s => s.slice(0, pickN)));
+  g.fillStyle = '#fdf8ec'; g.fillRect(0, 0, PW, PH); g.fillStyle = c; g.fillRect(0, 0, PW, 190); g.textBaseline = 'middle';
+  g.textAlign = 'left'; TXT(g, m + '월', 60, 100, '900 124px', '#fff'); const mw = g.measureText(m + '월').width;
+  TXT(g, catName(cat), 60 + mw + 34, 78, '900 58px', '#fff');
+  const pk = all.filter(x => at(x, m) === 2 && inCat(x, cat)); fit(g, '한창인 것 ' + pk.length + '가지 · 나오는 것 모두 ' + all.filter(x => inCat(x, cat)).length + '가지', 60 + mw + 36, 138, 760, 27, '700', 'rgba(255,255,255,.95)');
+  if (yr) { g.textAlign = 'right'; TXT(g, String(yr), PW - 56, 92, '900 76px', 'rgba(255,255,255,.95)'); }
+  /* 줄 수에 따라 갈래마다 높이를 나눈다 — 적게 나오는 갈래가 빈자리를 차지하지 않게 */
+  const R = sets.map(L => Math.max(1, Math.min(maxR, Math.ceil(L.length / cols)))), rowH = Math.min(cat === 'all' ? 196 : 330, (top - 222 - SEC.length * 86) / R.reduce((p, q) => p + q, 0)), cw = (PW - 100) / cols, s = Math.min(cw - 10, rowH - 44, 230);
+  let y = 216; const slack = Math.max(0, top - 222 - SEC.length * 86 - rowH * R.reduce((p, q) => p + q, 0)) / SEC.length;
+  const oy = SEC.length === 1 ? slack * .42 : 0;   /* 적게 나오는 갈래 하나면 가운데로 */
+  SEC.forEach(([k, n], si) => {
+    const L = sets[si], shown = L.slice(0, pickN);
+    g.textAlign = 'left'; g.fillStyle = c; rrect(g, 50, y + 6, 10, 30, 5); g.fill(); TXT(g, n, 74, y + 22, '900 32px', '#33291f'); const nw = g.measureText(n).width; if (!si) TXT(g, '★ 정부가 뽑은 이달의 품목', 74 + nw + 22, y + 24, '700 19px', '#c04a22');
+    shown.forEach((it, i) => cell(g, A, it, 50 + cw * (i % cols + .5), y + 50 + oy + Math.floor(i / cols) * rowH, s, 24, official(it, m)));
+    const rest = L.slice(pickN).map(a => a.n), ry = y + 50 + R[si] * rowH + 14;
+    if (rest.length) { g.textAlign = 'left'; let t = ''; g.font = '600 20px ' + FONT; for (const r of rest) { const q = t ? t + ' · ' + r : r; if (g.measureText('그 밖에  ' + q).width > PW - 120) break; t = q; } TXT(g, '그 밖에  ' + t, 56, ry, '600 20px', '#6d5f4d'); }
+    y += 86 + R[si] * rowH + slack;
+  });
+  if (yr) grid(g, m, yr, c, top + 16);
+  else {
+    const T = pk.slice().sort((a, b) => b.w - a.w).slice(0, 6); rrect(g, 44, top + 8, PW - 88, PH - top - 66, 24); g.fillStyle = '#fff'; g.fill(); g.strokeStyle = c; g.lineWidth = 2.5; g.stroke();
+    g.textAlign = 'left'; TXT(g, '장볼 때 이렇게 골라요', 78, top + 52, '900 32px', '#33291f'); const st = (PH - top - 66 - 90) / Math.max(T.length, 1);
+    T.forEach((x, i) => { const yy = top + 90 + st * (i + .5) - 4; TXT(g, x.n, 80, yy, '900 27px', c); fit(g, x.pick, 270, yy, PW - 350, 25, '600', '#4c4033'); });
+  }
+  g.textAlign = 'center'; TXT(g, FOOT, PW / 2, PH - 24, '600 17px', '#8a7a64');
+}
+/* 날짜 칸 */
+function grid(g, m, yr, c, y0) {
+  const f = new Date(yr, m - 1, 1).getDay(), n = new Date(yr, m, 0).getDate(), rows = Math.ceil((f + n) / 7), w = (PW - 88) / 7, h = (PH - 58 - y0 - 44) / rows, H = new Map((HOL[yr] || []).map(a => [a[0], a[1]]));
+  g.fillStyle = c; rrect(g, 44, y0, PW - 88, 44, 10); g.fill(); g.textAlign = 'center'; '일월화수목금토'.split('').forEach((d, i) => TXT(g, d, 44 + w * (i + .5), y0 + 24, '800 23px', '#fff'));
+  g.fillStyle = '#fff'; g.fillRect(44, y0 + 44, PW - 88, h * rows); g.strokeStyle = '#d9cdb6'; g.lineWidth = 1.5; g.beginPath();
+  for (let i = 0; i <= 7; i++) { g.moveTo(44 + w * i, y0 + 44); g.lineTo(44 + w * i, y0 + 44 + h * rows); } for (let i = 0; i <= rows; i++) { g.moveTo(44, y0 + 44 + h * i); g.lineTo(PW - 44, y0 + 44 + h * i); } g.stroke();
+  for (let d = 1; d <= n; d++) { const k = f + d - 1, wd = k % 7, x = 44 + w * wd, y = y0 + 44 + h * Math.floor(k / 7), hn = H.get(m * 100 + d); g.textAlign = 'left'; TXT(g, String(d), x + 12, y + 24, '800 28px', wd === 0 || hn ? '#c8321f' : wd === 6 ? '#2a5fb0' : '#33291f'); if (hn) { g.textAlign = 'right'; fit(g, hn, x + w - 8, y + 24, w - 62, 18, '700', '#c8321f'); } }
+}
+/* ── 미리보기와 저장 ── */
+let calPg = 0, calTk = 0;
+const calPages = () => ST.cal === 'year' ? [0] : ST.cal === 'month' ? [ST.m] : MONTHS.slice();
+async function drawPage(cv, k, p) { cv.width = Math.round(PW * k); cv.height = Math.round(PH * k); const g = cv.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0); if (p) await pageMonth(g, p, ST.ccat, ST.yr); else await pageYear(g, ST.ccat, ST.yr); return cv; }
+const CALM = [['month', '고른 달 한 장'], ['year', '한 해 한 장'], ['twelve', '열두 장']];
+async function drawCal() {
+  const P = calPages(); calPg = clamp(calPg, 0, P.length - 1);
+  $('cCal').innerHTML = CALM.map(a => chipHTML(a[0], a[1], a[0] === ST.cal)).join('');
+  $('cCc').innerHTML = CATS.slice(0, 4).map(c => chipHTML(c.k, c.n, c.k === ST.ccat)).join('');
+  $('cYr').innerHTML = chipHTML(0, ST.cal === 'year' ? '연도 없이' : '날짜 없이', !ST.yr) + Object.keys(HOL).map(y => chipHTML(y, y + '년', +y === ST.yr)).join('');
+  $('pgNav').classList.toggle('hide', P.length < 2); $('pgN').textContent = (P[calPg] || '') + '월 · ' + (calPg + 1) + ' / ' + P.length;
+  $('calTt').textContent = ST.cal === 'month' ? ST.m + '월 제철음식 달력' : '제철음식 달력 만들기';
+  const tk = ++calTk, cv = document.createElement('canvas');
+  try { await drawPage(cv, 1, P[calPg]); } catch (e) { return; }
+  if (tk !== calTk) return;
+  const pv = $('calPv'); pv.width = PW; pv.height = PH; pv.getContext('2d').drawImage(cv, 0, 0); pv.dataset.ok = [ST.cal, ST.ccat, ST.yr, P[calPg]].join();
+  pv.setAttribute('aria-label', '달력 미리보기 — ' + (P[calPg] ? P[calPg] + '월' : '한 해'));
+}
+const calName = () => 'seasonal_food_' + (ST.yr ? ST.yr + '_' : '') + (ST.cal === 'month' ? String(ST.m).padStart(2, '0') : ST.cal === 'year' ? 'year' : '12months');
+/* JPEG 쪽만 들어가는 작은 PDF */
+function pdfOf(pages) {
+  const te = new TextEncoder(), parts = [], off = []; let len = 0; const put = b => { b = typeof b === 'string' ? te.encode(b) : b; parts.push(b); len += b.length; };
+  const obj = (n, f) => { off[n] = len; put(n + ' 0 obj\n'); f(); put('\nendobj\n'); };
+  put('%PDF-1.4\n'); put(new Uint8Array([37, 226, 227, 207, 211, 10])); const n = pages.length, kid = i => 3 + i * 3;
+  obj(1, () => put('<</Type/Catalog/Pages 2 0 R>>')); obj(2, () => put('<</Type/Pages/Count ' + n + '/Kids[' + pages.map((_, i) => kid(i) + ' 0 R').join(' ') + ']>>'));
+  pages.forEach((p, i) => {
+    const k = kid(i), s = 'q 595.28 0 0 841.89 0 0 cm /I Do Q';
+    obj(k, () => put('<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I ' + (k + 2) + ' 0 R>>>>/Contents ' + (k + 1) + ' 0 R>>'));
+    obj(k + 1, () => put('<</Length ' + s.length + '>>stream\n' + s + '\nendstream'));
+    obj(k + 2, () => { put('<</Type/XObject/Subtype/Image/Width ' + p.w + '/Height ' + p.h + '/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ' + p.d.length + '>>stream\n'); put(p.d); put('\nendstream'); });
+  });
+  const x = len, N = 3 + n * 3; put('xref\n0 ' + N + '\n0000000000 65535 f \n'); for (let i = 1; i < N; i++) put(String(off[i]).padStart(10, '0') + ' 00000 n \n');
+  put('trailer\n<</Size ' + N + '/Root 1 0 R>>\nstartxref\n' + x + '\n%%EOF\n'); return new Blob(parts, { type: 'application/pdf' });
+}
+let busy = false;
+async function saveCal(kind) {
+  if (busy) return; busy = true; const b = $(kind === 'pdf' ? 'bPdf' : 'bPng'), old = b.textContent; b.disabled = true;
+  try {
+    const P = calPages(), cv = document.createElement('canvas'), name = calName();
+    if (kind === 'pdf') { const pg = []; for (let i = 0; i < P.length; i++) { b.textContent = '만드는 중 ' + (i + 1) + '/' + P.length; await drawPage(cv, 4 / 3, P[i]); pg.push({ w: cv.width, h: cv.height, d: new Uint8Array(await (await canvasBlob(cv, 'image/jpeg', .9)).arrayBuffer()) }); } download(pdfOf(pg), name + '.pdf'); }
+    else { await drawPage(cv, 4 / 3, P[calPg]); download(await canvasBlob(cv), ST.cal === 'twelve' ? name.replace('12months', String(P[calPg]).padStart(2, '0')) + '.png' : name + '.png'); }
+    DONE.show(kind === 'pdf' ? '제철음식 달력을 PDF로 저장했어요' : '제철음식 달력을 그림으로 저장했어요', '받은 파일은 내려받기 폴더에 있어요.', kind === 'pdf' ? ['A4 세로로 인쇄하면 딱 맞아요. 인쇄 창에서 「용지에 맞춤」을 고르세요.', '냉장고 문에 붙여 두면 장보기 전에 한 번씩 보게 돼요.'] : ['휴대폰 사진첩에 즐겨찾기로 넣어 두면 장볼 때 꺼내 보기 좋아요.', '인쇄할 때는 PDF가 더 깔끔해요.']);
+  } catch (e) { toast('파일을 만들지 못했어요. 다시 눌러 주세요.'); }
+  b.disabled = false; b.textContent = old; busy = false;
+}
+
+/* ════════════════════════════════════════════════════════════
+   인앱 브라우저 (네이버·카카오톡 앱 안에서 열었을 때)
+
+   앱 안 화면은 OS 가 주는 WebView 라 blob: 내려받기가 막혀 있다. 제철음식 보기는 그대로 된다.
+     ① 파일 저장은 blob: 대신 data: 주소로 시도한다
+     ② 윗머리 띠와 완료 카드에서 다른 브라우저로 넘긴다. 아이폰은 사파리를 강제로 열 수 없어 주소 복사로 간다
+   ════════════════════════════════════════════════════════════ */
+const UA = navigator.userAgent || '';
+const IA = {
+  naver: /NAVER\(inapp/i.test(UA),
+  kakao: /KAKAOTALK/i.test(UA),
+  line: /\bLine\//i.test(UA),
+  ios: /iPhone|iPad|iPod/i.test(UA),
+  android: /Android/i.test(UA)
+};
+IA.on = IA.naver || IA.kakao || IA.line ||
+  /Instagram|FBAN|FBAV|FB_IAB|DaumApps|everytimeApp|band\/|KAKAOSTORY/i.test(UA) ||
+  (IA.android && /;\s*wv\)/i.test(UA));   /* 안드로이드 WebView 표시 */
+
+/* 다른 브라우저로 넘기기. 앱마다 길이 달라 순서대로 고른다 */
+function externalUrl() {
+  const url = location.href;
+  if (IA.kakao) return 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
+  if (IA.line) return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'openExternalBrowser=1';
+  /* 안드로이드는 크롬을 직접 연다. 크롬이 없으면 fallback 주소로 되돌아온다 */
+  if (IA.android) return 'intent://' + url.replace(/^https?:\/\//i, '') +
+    '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+  return '';          /* 아이폰은 사파리를 강제로 열 수 없다 */
+}
+function copyAddr(guide) {
+  const url = location.href;
+  const done = () => toast(guide ? '주소를 복사했습니다. 사파리를 열고 붙여 넣거나, 오른쪽 아래 메뉴에서 「다른 브라우저로 열기」를 누르세요.' : '주소를 복사했습니다.', 5200);
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(done, () => fallbackCopy(url, done)); return; }
+  } catch (e) { /* 아래로 */ }
+  fallbackCopy(url, done);
+}
+function fallbackCopy(text, done) {
+  const t = document.createElement('textarea');
+  t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px;top:0';
+  document.body.appendChild(t); t.select(); t.setSelectionRange(0, text.length);
+  try { document.execCommand('copy'); done(); } catch (e) { toast('주소를 길게 눌러 복사해 주세요.', 4200); }
+  t.remove();
+}
+/* 앱 안에서는 blob: 이 통하지 않아 data: 주소로 바꿔 넘긴다.
+   data: 는 문자열이라 너무 크면 앱이 통째로 거부한다 — 상한을 둔다 */
+function downloadInApp(blob, name) {
+  const how = () => '위쪽 「' + $('iaGo').textContent + '」를 눌러 주세요.';
+  if (blob.size > 10 * 1024 * 1024) { toast('앱 안에서는 10MB가 넘는 파일을 저장할 수 없습니다. ' + how(), 5600); return; }
+  const go = href => {
+    const a = document.createElement('a');
+    a.href = href; a.download = name; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  const fr = new FileReader();
+  fr.onload = () => { try { go(fr.result); } catch (e) { /* 안내로 넘어간다 */ } };
+  fr.onerror = () => toast('앱 안에서는 저장이 막혀 있습니다. ' + how(), 5200);
+  fr.readAsDataURL(blob);
+}
+function initInApp() {
+  if (!IA.on) return;
+  const app = IA.naver ? '네이버 앱' : IA.kakao ? '카카오톡' : IA.line ? '라인' : '앱';
+  const copyOnly = IA.ios && !IA.kakao && !IA.line;   /* 아이폰은 사파리를 강제로 열 수 없다 */
+  /* 카카오·라인은 앱의 자체 통로(kakaotalk:// · openExternalBrowser)로 기본 브라우저가 열린다.
+     크롬을 콕 집어 여는 것은 안드로이드 intent:// 뿐이라 단추 문구와 순서를 나눈다 */
+  const chromeIntent = IA.android && !IA.kakao && !IA.line;
+
+  document.body.classList.add('inapp');
+  $('iaMsg').textContent = app + ' 안에서는 파일 저장이 안 될 수 있어요.';
+  $('doneInapp').classList.remove('hide');
+
+  const label = copyOnly ? '주소 복사' : chromeIntent ? '크롬에서 열기' : '다른 브라우저로 열기';
+  $('iaGo').textContent = label;
+  $('doneGo').textContent = label;
+  $('iaSub').textContent = copyOnly
+    ? '사파리에 붙여 넣거나, 오른쪽 아래 메뉴에서 「다른 브라우저로 열기」를 누르세요.'
+    : '제철음식 보기는 그대로 돼요. 저장이 안 되면 브라우저를 옮겨 주세요.';
+
+  /* 윗머리 띠를 ✕ 로 닫았으면 새로 고쳐도 띠는 다시 띄우지 않는다 */
+  let hidden = false;
+  try { hidden = sessionStorage.getItem('seasonal_food.iahide') === '1'; } catch (e) { /* 무시 */ }
+  if (hidden) document.body.classList.remove('inapp');
+  /* 제철음식 보기는 앱 안에서도 된다 — 막는 창은 띄우지 않는다 */
+}
+
+/* ════════════════════════════════════════════════════════════
+   광고 (카카오 애드핏) — 자리는 여기 한 곳에서만 만든다
+   · 한 화면 3곳 (애드핏 운영정책: 한 페이지 4개 초과 게재 금지 · 본문 320×100 은 두지 않는다)
+     모바일 ① 맨 위 320×50 ② 저장 완료 카드(달력을 저장한 뒤) 300×250 ③ 하단 오버형 320×50
+     PC     ① 맨 위 320×50 ② 옆 칸 맨 위(제철 도장 위) 320×50 ③ 완료 카드 300×250
+   · ins 는 자리마다 미리 만들어 두고 ba.min.js 는 맨 끝에 한 번만 부른다 —
+     애드핏 로더는 자기가 뜰 때 있는 ins 만 읽어서, 뒤늦게 넣은 ins 는 빈 채로 남는다
+   · 이달의 제철·언제가 제철·밥상·달력·도장 카드가 화면에 있는 동안에는 오버형을 내려 둔다
+     (핵심 행동 중 광고 노출 금지 · 단추 옆 오클릭 방지)
+   · 저장 완료 광고는 창으로 덮지 않고 본문에 카드로 펼친다(「콘텐츠를 덮거나 가리는 영역에 광고 배치 금지」)
+   ※ 단위 ID 는 애드핏에서 크기별로 따로 발급받아 아래 units 에만 적으면 된다.
+     DAN-XXXX… 로 남아 있는 자리는 점선 자리표시자만 그리고 요청은 보내지 않는다.
+     같은 ID 를 한 화면에 함께 뜨는 두 자리에 쓰면 두 번 노출되어 정책 위반이다. */
+const AD = {
+  /* 애드핏 배너 크기는 160×600 · 250×250 · 300×250 · 320×100 · 320×50 · 728×90 뿐인데,
+     이 도구는 그중 휴대폰에서도 들어가는 320×50 · 300×250 만 쓴다 */
+  units: {
+    /* 2026-12-17 NK2 가 단위 200개 한도에 차서, 사용자 결정으로 NK2 의 공통 단위(top·side_pc·done·anchor)를 여러 도구가 함께 쓴다 */
+    top:     { id: 'DAN-iqriIsImjUgXfTNf', w: 320, h: 50 },   /* 맨 위 · 모바일과 PC 크기가 같아 하나로 겸한다 */
+    side_pc: { id: 'DAN-bw9wMeKLR8jGkCwO', w: 320, h: 50 },   /* PC 옆 칸 맨 위(제철 도장 위) */
+    done:    { id: 'DAN-q3Y01x2Nm2smtG9V', w: 300, h: 250 },  /* 저장 완료 카드 */
+    anchor:  { id: 'DAN-rleDBrRRmQsRIal5', w: 320, h: 50 }    /* 모바일 하단 오버형 */
+  },
+
+  iframeOk: true,   /* iframe 안에서도 띄운다(다른 도구들과 같게). 끄려면 false */
+  popup: true,      /* 저장 완료 카드 */
+  overlay: true,    /* 하단 오버형 */
+  init() {
+    if (this.started) return;
+    this.started = true;
+    this.off = window.top !== window.self && !this.iframeOk;
+    this.pc = window.matchMedia('(min-width:980px)').matches;
+    if (this.off) { document.body.classList.add('no-ad'); return; }  /* 빈 자리가 남지 않게 접는다 */
+    this.put($('ad-top'), 'top');
+    if (this.pc) this.put($('ad-side'), 'side_pc');
+    /* 숨어 있는 자리(하단 오버형·저장 완료 카드)는 화면에 나온 다음에 부른다 —
+       안 보이는 동안 부르면 보는 사람 없이 노출만 잡히고, 애드핏도 「노출수를 인위적으로 늘리는 수단」을 금지한다 */
+    this.load();
+  },
+  /* 자리에 ins 를 만들어 둔다. 단위 ID 를 아직 안 넣었으면 점선 자리만 그리고 요청은 보내지 않는다.
+     높이는 min-height 로 — 내려온 광고가 적어 놓은 높이보다 길어도 잘리지 않게 */
+  put(box, key, preload) {
+    const u = this.units[key];
+    if (!box || !u || box.dataset.ad) return;
+    if (document.querySelectorAll('ins.kakao_ad_area').length >= 4) return;
+    box.dataset.ad = key;
+    box.style.width = u.w + 'px';
+    if (/XXXX/.test(u.id)) { box.style.height = u.h + 'px'; box.innerHTML = '<div class="ad-ph">광고 ' + u.w + ' × ' + u.h + '</div>'; return; }
+    box.style.minHeight = u.h + 'px';
+    /* 광고가 안 내려오면 빈 칸이 남는다 — 공식 콜백으로 접는다. 단위가 여럿이면 이름이 서로 달라야 한다 */
+    const fail = 'adNone_' + key;
+    window[fail] = () => {
+      box.classList.add('ad-none');
+      if (key === 'anchor') { this.closed = true; this.sync(); }
+      if (key === 'done') { const w = $('doneAd'); if (w) w.classList.add('ad-none'); }
+    };
+    const ins = document.createElement('ins');
+    ins.className = 'kakao_ad_area'; ins.style.display = 'none';
+    ins.setAttribute('data-ad-unit', u.id);
+    ins.setAttribute('data-ad-width', String(u.w));
+    ins.setAttribute('data-ad-height', String(u.h));
+    ins.setAttribute('data-ad-onfail', fail);
+    /* preload 를 켜면 애드핏이 「보이는 자리인가」 검사를 건너뛰고 0.7초마다 도는
+       preload 차례에 그려 넣는다 — 방금 펼친 자리를 바로 채우려고 쓴다 */
+    if (preload) ins.setAttribute('data-ad-preload', 'Y');
+    box.appendChild(ins);
+    this.need = true;
+  },
+  /* 숨어 있던 자리를 화면에 내놓은 뒤에 부른다. 기다리지 않게 render 도 한 번 찔러 준다 */
+  show(box, key) {
+    if (this.off || !this.started || !box || box.dataset.ad) return;
+    this.put(box, key, true);
+    this.load();
+    try {
+      const ins = box.querySelector('ins');
+      if (ins && window.adfit && typeof window.adfit.render === 'function') window.adfit.render(ins);
+    } catch (e) { /* 안 되면 0.7초 뒤 preload 차례가 채운다 */ }
+  },
+  load() {
+    if (!this.need || this.loaded) return;
+    this.loaded = true;
+    const s = document.createElement('script');
+    s.type = 'text/javascript'; s.async = true;
+    s.src = 'https://t1.kakaocdn.net/kas/static/ba.min.js';
+    document.body.appendChild(s);
+  },
+  onScreen(el) {
+    if (!el || el.classList.contains('hide')) return false;
+    const r = el.getBoundingClientRect();
+    return r.height > 0 && r.bottom > 0 && r.top < window.innerHeight;
+  },
+  /* 하단 오버형 — 아래쪽 안내 글(기준·금어기·자주 묻는 질문)을 읽는 구간에서만 올라온다.
+     고르는 카드 가운데 하나라도 화면에 보이면 내린다 */
+  sync() {
+    if (this.off || this.pc || !this.overlay || !this.started) return;
+    const ae = document.activeElement;
+    const typing = !!(ae && ae.closest && ae.closest('#main') &&
+      (/^(SELECT|TEXTAREA)$/.test(ae.tagName) || (ae.tagName === 'INPUT' && !/^(checkbox|radio|button|file|range|color)$/.test(ae.type))));
+    const working = WORK_CARDS.some(id => this.onScreen($(id)));
+    const show = !this.closed && !typing && !working && !$('sheet').classList.contains('on') && window.scrollY > 320;
+    const was = document.body.classList.contains('anch');
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    $('anchor').classList.toggle('on', show);
+    document.body.classList.toggle('anch', show);
+    /* 이미 맨 아래였으면 늘어난 여백만큼 다시 내려 마지막 줄이 바에 가리지 않게 */
+    if (show && !was && atBottom) window.scrollTo(0, document.documentElement.scrollHeight);
+    if (show) this.show($('ad-anchor'), 'anchor');
+  },
+  /* 달력을 저장하면 완료 카드를 펼친다 — 창으로 덮지 않는다 */
+  done(title, msg, steps) {
+    $('doneTt').textContent = title;
+    $('doneMsg').textContent = msg;
+    $('doneSteps').innerHTML = (steps || []).map(x => '<li>' + x + '</li>').join('');
+    $('doneCard').classList.remove('hide');
+    if (this.popup && !this.off) this.show($('ad-done'), 'done');
+    clearTimeout(this.goT);
+    this.goT = setTimeout(() => { $('doneCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); this.sync(); }, 250);
+  },
+  hideDone() { $('doneCard').classList.add('hide'); this.sync(); }
+};
+/* 오버형을 내려 두는 카드 — 이달·찾기·밥상·달력·도장·다음 달·완료. 고르는 동안에는 광고를 올리지 않는다 */
+const WORK_CARDS = ['stageCard', 'findCard', 'mealCard', 'calCard', 'stampCard', 'nextCard', 'doneCard'];
+/* 저장 완료 카드 — DONE 으로 부른다 */
+const DONE = { show: (title, msg, steps) => AD.done(title, msg, steps), hide: () => AD.hideDone() };
+
+/* ════════════════════════════════════════════════════════════
+   시작
+   ════════════════════════════════════════════════════════════ */
+function goExternal() { const u = externalUrl(); if (u) location.href = u; else copyAddr(true); }
+const onChip = (id, fn) => $(id).addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) fn(b.dataset.k); });
+const onItem = id => $(id).addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) openItem(b.dataset.id); });
+/* 안내 글의 표 — 자료에서 바로 만든다(글과 자료가 어긋나지 않게) */
+function drawInfo() {
+  $('sumT').innerHTML = '<tr><th>달</th><th>수산물</th><th>채소·나물</th><th>과일·버섯·곡식</th></tr>' + MONTHS.map(m => { const f = t => ITEMS.filter(x => t.includes(x.c) && at(x, m) === 2).sort((a, b) => b.w - a.w).slice(0, 6).map(x => x.n).join(', ') || '—'; return '<tr><th>' + m + '월</th><td>' + f(['sea']) + '</td><td>' + f(['veg']) + '</td><td>' + f(['fruit', 'etc']) + '</td></tr>'; }).join('');
+  $('banT').innerHTML = '<tr><th>이름</th><th>잡지 않는 때</th></tr>' + Object.keys(BAN).map(id => '<tr><td><b>' + BY[id].n + '</b></td><td>' + BAN[id][0] + '</td></tr>').join('');
+}
+function init() {
+  initInApp(); drawInfo(); ST.m = THIS();
+  const y = new Date(), cy = y.getMonth() >= 9 ? y.getFullYear() + 1 : y.getFullYear(); ST.yr = 0; ST.near = HOL[cy] ? cy : 0;
+  const a = store('ate'); if (a && typeof a === 'object' && !Array.isArray(a)) Object.keys(a).forEach(k => { if (BY[k] && Number.isInteger(a[k])) ATE[k] = a[k]; });
+  readHash();
+  $('mons').addEventListener('click', e => { const b = e.target.closest('.mb'); if (b) { const m = +b.dataset.m; setMonth(m); const f = document.querySelector('.mb[data-m="' + m + '"]'); if (f) f.focus({ preventScroll: true }); } });
+  onChip('cCat', k => { ST.cat = k; ST.more = false; drawStage(); });
+  $('groups').addEventListener('click', e => { if (e.target.closest('#bMore')) { ST.more = true; drawStage(); return; } const b = e.target.closest('[data-id]'); if (b) openItem(b.dataset.id); });
+  $('bShare').addEventListener('click', () => shareMonth()); $('shShare').addEventListener('click', () => shareMonth(ST.id));
+  $('bToCal').addEventListener('click', () => { ST.cal = 'month'; ST.ccat = ST.cat === 'etc' ? 'all' : ST.cat; drawCal(); $('calCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  $('q').addEventListener('input', e => { ST.q = e.target.value; drawFind(); }); $('qf').addEventListener('submit', e => { e.preventDefault(); $('q').blur(); drawFind(); });
+  onChip('popq', k => { ST.q = BY[k].n; $('q').value = ST.q; drawFind(); }); onItem('ans'); onItem('nextCard');
+  $('meal').addEventListener('click', e => { const b = e.target.closest('.rr'); if (b) { const k = b.dataset.k; MEAL[k] = pickDish(k); drawMeal(); const f = document.querySelector('.rr[data-k="' + k + '"]'); if (f) f.focus({ preventScroll: true }); } });
+  $('bRoll').addEventListener('click', () => { rollMeal(); drawMeal(); }); $('noSea').addEventListener('change', e => { ST.noSea = e.target.checked; rollMeal(); drawMeal(); });
+  $('bShop').addEventListener('click', () => copyText(mealText(), '밥상과 장볼 것을 복사했어요.'));
+  $('spL').addEventListener('click', e => { const b = e.target.closest('.sp'); if (b) { const id = b.dataset.id; toggleAte(id); const f = document.querySelector('.sp[data-id="' + id + '"]'); if (f) f.focus({ preventScroll: true }); } });
+  onChip('cCal', k => { ST.cal = k; calPg = 0; if (k === 'twelve') { calPg = ST.m - 1; if (!ST.yr) ST.yr = ST.near; } drawCal(); }); onChip('cCc', k => { ST.ccat = k; drawCal(); }); onChip('cYr', k => { ST.yr = +k; drawCal(); });
+  $('pgP').addEventListener('click', () => { calPg = (calPg + 11) % 12; drawCal(); }); $('pgX').addEventListener('click', () => { calPg = (calPg + 1) % 12; drawCal(); });
+  $('bPdf').addEventListener('click', () => saveCal('pdf')); $('bPng').addEventListener('click', () => saveCal('png'));
+  $('shX').addEventListener('click', closeItem); $('sheet').addEventListener('click', e => { if (e.target === $('sheet')) closeItem(); });
+  $('shEat').addEventListener('click', () => { const id = ST.id; toggleAte(id); $('shEat').textContent = ATE[id] ? '✔ 먹었어요 (되돌리기)' : '먹었어요 도장 찍기'; $('shEat').classList.toggle('pri', !ATE[id]); });
+  document.addEventListener('keydown', e => {
+    if (!$('sheet').classList.contains('on')) return; if (e.key === 'Escape') { closeItem(); return; }
+    if (e.key === 'Tab') { const f = [...$('shBox').querySelectorAll('button')], i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } }
+  });
+  window.addEventListener('hashchange', () => { if (readHash()) { drawAll(); if (ST.want) { openItem(ST.want); ST.want = ''; } } });
+  $('iaGo').addEventListener('click', goExternal); $('doneGo').addEventListener('click', goExternal); $('doneX').addEventListener('click', () => DONE.hide());
+  $('iaX').addEventListener('click', () => { document.body.classList.remove('inapp'); try { sessionStorage.setItem('seasonal_food.iahide', '1'); } catch (e) { /* 무시 */ } });
+
+  drawAll(); drawFind();
+  const adSync = () => AD.sync();
+  window.addEventListener('scroll', adSync, { passive: true }); window.addEventListener('resize', adSync);
+  document.addEventListener('focusin', adSync); document.addEventListener('focusout', () => setTimeout(adSync, 60));
+  $('anchorX').addEventListener('click', () => { AD.closed = true; AD.sync(); });
+  AD.init(); if (ST.want) { openItem(ST.want); ST.want = ''; }
+}
+window.addEventListener('error', e => { (window.__errs = window.__errs || []).push(String(e.message)); });
+init();
+</script>
+</body>
+</html>
